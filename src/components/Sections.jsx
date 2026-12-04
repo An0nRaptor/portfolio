@@ -323,14 +323,14 @@ export function Learning() {
 function ProjectLinks({ project }) {
     const { live, github } = project.links;
     return (
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold">
+        <div className="-my-1 flex flex-wrap items-center gap-x-5 text-sm font-semibold">
             {live && (
-                <a href={live} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-slate-900 hover:text-accent-700 dark:text-white dark:hover:text-accent-400">
+                <a href={live} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 py-1 text-slate-900 hover:text-accent-700 dark:text-white dark:hover:text-accent-400">
                     Live demo <ArrowUpRight size={15} /><span className="sr-only">: {project.title}</span>
                 </a>
             )}
             {github && (
-                <a href={github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">
+                <a href={github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 py-1 text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">
                     <GitHubIcon className="h-4 w-4" /> Code<span className="sr-only">: {project.title}</span>
                 </a>
             )}

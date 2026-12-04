@@ -51,6 +51,13 @@
                         ? saved === "dark"
                         : window.matchMedia("(prefers-color-scheme: dark)").matches;
                     if (dark) document.documentElement.classList.add("dark");
+                    // A saved choice overrides the OS-based browser bar colour.
+                    if (saved) {
+                        var bar = dark ? "#0b1416" : "#ffffff";
+                        document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+                            m.content = bar;
+                        });
+                    }
                 } catch (e) {}
             })();
         </script>

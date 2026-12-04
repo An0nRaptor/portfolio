@@ -9,8 +9,13 @@ import { GitHubIcon, LinkedInIcon } from "./Icons.jsx";
 
 function buildCommands({ links, dark, toggleTheme }) {
     // Through Lenis when smooth scrolling is on (see useSmoothScroll), else native.
-    const go = href => () =>
-        window.__lenis ? window.__lenis.scrollTo(href) : document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+    // Lenis is paused while the palette is open, so restart it first.
+    const go = href => () => {
+        const lenis = window.__lenis;
+        if (!lenis) return document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+        lenis.start();
+        lenis.scrollTo(href);
+    };
     const open = url => () => window.open(url, "_blank", "noreferrer");
     const featured = projects.find(p => p.links.live);
     return [
@@ -40,7 +45,9 @@ export default function CommandPalette({ open, onClose, links, dark, toggleTheme
         return commands.filter(c => `${c.label} ${c.group} ${c.hint || ""}`.toLowerCase().includes(q));
     }, [commands, query]);
 
-    // Reset on open, remember and restore focus, lock page scroll.
+    // Reset on open, remember and restore focus, lock page scroll. The input
+    // takes focus through autoFocus (on mount), so keys typed right after
+    // Ctrl+K aren't lost. Lenis ignores body overflow, so it is paused too.
     useEffect(() => {
         if (!open) return;
         returnFocus.current = document.activeElement;
@@ -49,9 +56,10 @@ export default function CommandPalette({ open, onClose, links, dark, toggleTheme
         setCopied(false);
         const overflow = document.body.style.overflow;
         document.body.style.overflow = "hidden";
-        requestAnimationFrame(() => inputRef.current?.focus());
+        window.__lenis?.stop();
         return () => {
             document.body.style.overflow = overflow;
+            window.__lenis?.start();
             returnFocus.current?.focus?.();
         };
     }, [open]);
@@ -105,6 +113,7 @@ export default function CommandPalette({ open, onClose, links, dark, toggleTheme
                     <Search size={18} aria-hidden="true" className="flex-none text-slate-400" />
                     <input
                         ref={inputRef}
+                        autoFocus
                         value={query}
                         onChange={e => setQuery(e.target.value)}
                         placeholder="Type a command or search…"

@@ -23,6 +23,8 @@ function useTheme() {
         const next = !dark;
         setDark(next);
         document.documentElement.classList.toggle("dark", next);
+        // Keep the mobile browser bar in step with the chosen theme (index.html sets it on load).
+        document.querySelectorAll('meta[name="theme-color"]').forEach(m => (m.content = next ? "#0b1416" : "#ffffff"));
         try {
             localStorage.setItem("theme", next ? "dark" : "light");
         } catch {
