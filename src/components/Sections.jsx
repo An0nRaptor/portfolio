@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { ArrowRight, ArrowUpRight, ArrowUp, Boxes, BriefcaseBusiness, Check, Cloud, Container, Download, Gauge, Layers, MapPin, Mail, Sparkles } from "lucide-react";
 import { profile, experience, skills, projects, credentials, learning } from "../data.js";
 import { GitHubIcon, LinkedInIcon, SkillIcon } from "./Icons.jsx";
-import { BrushStroke, CodeCard, CountUp, CropMarks, DecodeText, InkText, TiltCard, TypedWords } from "./Motion.jsx";
+import { BrushStroke, CodeCard, CountUp, CropMarks, DecodeText, InkText, ScrambleWords, TiltCard } from "./Motion.jsx";
 import useParallax from "../useParallax.js";
 
 // Icon keys used in data.js.
@@ -65,30 +65,26 @@ export function Hero() {
                         {profile.role}
                         <span className="inline-flex items-center gap-1"><MapPin size={12} /> {profile.location}</span>
                     </p>
-                    {/* Small greeting, the name on one line, then the headline.
-                        Each line slides up out of a mask on load. */}
+                    {/* The name, then the headline. Each line slides up out of a
+                        mask on load. Headline, focus and intro share one width
+                        so their edges line up. */}
                     <h1 className="mt-6 text-[2.6rem] font-extrabold leading-[1.05] tracking-tight sm:text-6xl xl:text-[4.1rem]">
                         <span className="rise-mask">
-                            <span className="rise text-xl font-semibold tracking-normal text-slate-500 sm:text-2xl dark:text-slate-400" style={{ animationDelay: "80ms" }}>
-                                Hi, I’m
-                            </span>
+                            <span className="rise sm:whitespace-nowrap" style={{ animationDelay: "120ms" }}>{profile.name}</span>
                         </span>
-                        <span className="rise-mask mt-1">
-                            <span className="rise sm:whitespace-nowrap" style={{ animationDelay: "160ms" }}>{profile.name}.</span>
-                        </span>
-                        <span className="rise-mask mx-auto mt-4 max-w-3xl lg:mx-0">
-                            <span className="rise bg-gradient-to-r from-accent-700 to-sky-700 bg-clip-text pb-1 text-2xl font-bold leading-[1.3] text-transparent sm:text-3xl lg:text-[1.8rem] dark:from-accent-300 dark:to-sky-400" style={{ animationDelay: "260ms" }}>
+                        <span className="rise-mask mx-auto mt-5 max-w-[36rem] lg:mx-0">
+                            <span className="rise text-balance bg-gradient-to-r from-accent-700 to-sky-700 bg-clip-text pb-1 text-2xl font-bold leading-[1.3] tracking-normal text-transparent sm:text-[1.75rem] dark:from-accent-300 dark:to-sky-400" style={{ animationDelay: "240ms" }}>
                                 {profile.headline}
                             </span>
                         </span>
                     </h1>
-                    <p className="hero-in mt-4 font-mono text-sm text-slate-600 dark:text-slate-400" style={{ animationDelay: "420ms" }}>
+                    <p className="hero-in mt-5 font-mono text-sm text-slate-600 dark:text-slate-400" style={{ animationDelay: "420ms" }}>
                         <span className="text-accent-600 dark:text-accent-400">&gt;</span> focus:{" "}
                         <span className="font-semibold text-slate-900 dark:text-white">
-                            <TypedWords words={profile.focus} />
+                            <ScrambleWords words={profile.focus} />
                         </span>
                     </p>
-                    <p className="hero-in mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-[17px] dark:text-slate-400" style={{ animationDelay: "480ms" }}>{profile.intro}</p>
+                    <p className="hero-in mt-4 max-w-[36rem] text-pretty text-base leading-relaxed text-slate-600 sm:text-[17px] dark:text-slate-400" style={{ animationDelay: "480ms" }}>{profile.intro}</p>
                     <div className="hero-in mt-7 flex flex-wrap items-center justify-center gap-3 lg:justify-start" style={{ animationDelay: "560ms" }}>
                         <a href="#projects" className="btn-primary">
                             View my work <ArrowRight size={16} />

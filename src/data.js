@@ -12,7 +12,7 @@ export const profile = {
         linkedin: "https://www.linkedin.com/in/rahul-yadav-0506501a0/"
     },
     headline:
-        "I build fast, accessible React interfaces for products people rely on every day.",
+        "Frontend engineer building fast, accessible React applications at enterprise scale.",
     // Cycled one at a time in the hero ("focus: ...").
     focus: ["React", "Micro-frontends", "Performance", "Accessibility", "TypeScript"],
     // The tabbed code card beside the hero text: rahul.ts (an object literal),
@@ -38,7 +38,7 @@ export const profile = {
         ]
     },
     intro:
-        "Frontend Developer with nearly 5 years of experience across Wipro, GlobalLogic and Virtusa. I currently build features on a single-spa micro-frontend platform for a leading US insurance client.",
+        "Senior Software Engineer at Virtusa with nearly 5 years of experience across Wipro, GlobalLogic and Virtusa. I design and deliver features on a single-spa micro-frontend platform for a leading US insurance provider, with a focus on performance, accessibility and maintainable code.",
     aboutTitle: "Building scalable, high-performance interfaces.",
     about: [
         "I’m a frontend engineer specialising in React, TypeScript and micro-frontend architecture. I currently work as a Senior Software Engineer at Virtusa, building customer-facing features for a leading US insurance client.",

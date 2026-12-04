@@ -55,7 +55,7 @@ export default function Contact() {
                         <h2 className="section-title">Let’s build something together.</h2>
                         <BrushStroke />
                         <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-400">
-                            I’m open to frontend roles and interesting collaborations. Send a message and I’ll get back to you, usually within a day.
+                            Have a project, a collaboration or a question about my work? I’d be glad to hear from you, and I usually reply within a day.
                         </p>
                         <div className="mt-8 space-y-3">
                             <div className="flex min-w-0 items-center gap-2">

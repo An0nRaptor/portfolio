@@ -125,6 +125,17 @@
     }
 }
 
+/* Hero "focus" word: decodes in from glyphs (ScrambleWords). The unresolved
+   glyphs glow in the accent colour; settled letters use the normal ink. */
+.scramble-noise {
+    color: theme("colors.accent.600");
+    text-shadow: 0 0 10px theme("colors.accent.400 / 55%");
+}
+.dark .scramble-noise {
+    color: theme("colors.accent.300");
+    text-shadow: 0 0 12px theme("colors.accent.400 / 70%");
+}
+
 /* Code card: lines appear one by one, then the card floats gently. */
 .code-line {
     animation: code-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;

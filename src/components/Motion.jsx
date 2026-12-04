@@ -100,51 +100,51 @@ export function DecodeText({ text, duration = 900, delay = 150 }) {
     );
 }
 
-// Types each word, holds it, deletes it, then moves to the next.
-export function TypedWords({ words, typeMs = 70, deleteMs = 40, holdMs = 1700 }) {
-    const [text, setText] = useState(words[0]);
+// Cycles through words, each one decoding in from random glyphs (left to
+// right), like DecodeText. Unresolved glyphs show in the accent colour.
+// Reduced motion just swaps the words.
+export function ScrambleWords({ words, holdMs = 2200, decodeMs = 650 }) {
+    const [state, setState] = useState({ word: words[0], done: words[0].length, noise: "" });
     useEffect(() => {
-        let i = 0;
-        let len = words[0].length;
-        let typing = false;
-        let timeout;
         const reduce = reducedMotion();
-        const step = () => {
+        let i = 0;
+        let timer;
+        let interval;
+        const next = () => {
+            i = (i + 1) % words.length;
+            const word = words[i];
             if (reduce) {
-                i = (i + 1) % words.length;
-                setText(words[i]);
-                timeout = setTimeout(step, holdMs + 800);
+                setState({ word, done: word.length, noise: "" });
+                timer = setTimeout(next, holdMs);
                 return;
             }
-            if (!typing) {
-                len -= 1;
-                setText(words[i].slice(0, len));
-                if (len > 0) {
-                    timeout = setTimeout(step, deleteMs);
-                    return;
+            const start = performance.now();
+            interval = setInterval(() => {
+                const p = Math.min((performance.now() - start) / decodeMs, 1);
+                const done = Math.floor(p * word.length);
+                const noise = word
+                    .slice(done)
+                    .split("")
+                    .map(ch => (ch === " " || ch === "-" ? ch : GLYPHS[Math.floor(Math.random() * GLYPHS.length)]))
+                    .join("");
+                setState({ word, done, noise });
+                if (p >= 1) {
+                    clearInterval(interval);
+                    timer = setTimeout(next, holdMs);
                 }
-                i = (i + 1) % words.length;
-                typing = true;
-                timeout = setTimeout(step, 250);
-                return;
-            }
-            len += 1;
-            setText(words[i].slice(0, len));
-            if (len < words[i].length) {
-                timeout = setTimeout(step, typeMs);
-                return;
-            }
-            typing = false;
-            timeout = setTimeout(step, holdMs);
+            }, 40);
         };
-        timeout = setTimeout(step, holdMs);
-        return () => clearTimeout(timeout);
-    }, [words, typeMs, deleteMs, holdMs]);
+        timer = setTimeout(next, holdMs);
+        return () => {
+            clearTimeout(timer);
+            clearInterval(interval);
+        };
+    }, [words, holdMs, decodeMs]);
     return (
         <>
-            <span aria-hidden="true">
-                {text}
-                <span className="caret" />
+            <span aria-hidden="true" className="scramble">
+                {state.word.slice(0, state.done)}
+                {state.noise && <span className="scramble-noise">{state.noise}</span>}
             </span>
             <span className="sr-only">{words.join(", ")}</span>
         </>
