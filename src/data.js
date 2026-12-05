@@ -186,15 +186,6 @@ export const projects = [
         }
     },
     {
-        title: "SnippetVault",
-        year: "2026",
-        description:
-            "A personal tool that syncs files and code snippets between machines using Google Drive as the storage backend. Includes a server-side OAuth 2.0 flow with encrypted refresh-token cookies, resumable chunked uploads and in-browser zip browsing.",
-        stack: ["React", "Vite", "Tailwind", "Google Drive API", "OAuth 2.0", "Vercel"],
-        image: "snippetvault",
-        links: {}
-    },
-    {
         title: "Blogspace",
         year: "2024, rebuilt 2026",
         description:
