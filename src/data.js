@@ -175,6 +175,25 @@ export const projects = [
         }
     },
     {
+        title: "Pulse",
+        year: "2026",
+        description:
+            "See how fast a website really is for its visitors, which deploy slowed it down, and what's crashing, with AI suggesting the fix. One script tag collects Core Web Vitals and JavaScript errors; the dashboard compares deploys, maps live visitors and sends alerts to Discord or Slack.",
+        highlights: [
+            "7 kB tracking script built on web-vitals: attribution, SPA routes, error breadcrumbs, sendBeacon batches, no cookies",
+            "75th-percentile stats with MongoDB $percentile; errors fingerprinted into issues with regression tracking",
+            "Release comparison: which metrics, pages and errors changed between any two deploys",
+            "Claude explains a slowdown or crash from the real numbers and suggests fixes (structured output, cached, capped)",
+            "Budget alerts from an hourly scheduled function, live map, README badges, dark mode"
+        ],
+        stack: ["React", "Tailwind", "web-vitals", "Express", "MongoDB", "Netlify Functions", "Claude API"],
+        image: "pulse",
+        links: {
+            live: "https://pulse-rum-monitor.netlify.app/demo",
+            github: "https://github.com/An0nRaptor/pulse"
+        }
+    },
+    {
         title: "Memories",
         year: "2026",
         description:
