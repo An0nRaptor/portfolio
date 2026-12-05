@@ -159,14 +159,15 @@ export const projects = [
         title: "TravelNest Booking",
         year: "2026",
         description:
-            "An Airbnb-style booking app: search stays, browse photo galleries and book dates with server-side pricing and double-booking protection. Hosts can list, edit and manage their own places with photo uploads.",
+            "An Airbnb-style booking platform: map search with live filters, nightly pricing with weekend rates, verified reviews, wishlists and guest–host messaging. Hosts get a dashboard with earnings charts, a pricing calendar and reservations.",
         highlights: [
-            "React + Express API deployed as one Netlify site (serverless functions, no CORS)",
-            "Server-side pricing, date validation and double-booking protection",
-            "Photos stored in MongoDB GridFS and compressed in the browser before upload",
-            "One-click demo account so anyone can try booking"
+            "Map search with clustered price pins and a MongoDB 2dsphere query on the visible area",
+            "Server-side pricing engine: weekend rates, per-date overrides, blocked nights, double-booking protection",
+            "Reviews on five aspects with a Bayesian ranking score; host replies; per-booking message threads",
+            "Host dashboard built from aggregation pipelines; lazy-loaded routes (~72 kB initial JS)",
+            "One-click private demo account, built on demand and cleaned up after 24 hours"
         ],
-        stack: ["React", "Tailwind", "Express", "MongoDB", "JWT", "Netlify Functions"],
+        stack: ["React", "Tailwind", "Leaflet", "Express", "MongoDB", "Netlify Functions"],
         image: "travelnest",
         links: {
             live: "https://mern-booking-webapp.netlify.app",
