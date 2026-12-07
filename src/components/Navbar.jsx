@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { Menu, X, Moon, Sun, Download, Search } from "lucide-react";
 import { profile } from "../data.js";
+import { withViewTransition } from "../viewTransition.js";
 import CommandPalette from "./CommandPalette.jsx";
 
 const LINKS = [
@@ -19,12 +21,24 @@ function useTheme() {
     useEffect(() => {
         setDark(document.documentElement.classList.contains("dark"));
     }, []);
-    const toggle = () => {
-        const next = !dark;
-        setDark(next);
-        document.documentElement.classList.toggle("dark", next);
-        // Keep the mobile browser bar in step with the chosen theme (index.html sets it on load).
-        document.querySelectorAll('meta[name="theme-color"]').forEach(m => (m.content = next ? "#0b1416" : "#ffffff"));
+    // The new theme spreads out in a circle from the button that was pressed
+    // (from the middle of the screen when it comes from the command palette).
+    const toggle = e => {
+        const root = document.documentElement;
+        const next = !root.classList.contains("dark");
+        const apply = () => {
+            root.classList.toggle("dark", next);
+            // Keep the mobile browser bar in step with the chosen theme (index.html sets it on load).
+            document.querySelectorAll('meta[name="theme-color"]').forEach(m => (m.content = next ? "#0b1416" : "#ffffff"));
+            flushSync(() => setDark(next));
+        };
+        const r = e?.currentTarget?.getBoundingClientRect?.();
+        const x = r ? r.left + r.width / 2 : window.innerWidth / 2;
+        const y = r ? r.top + r.height / 2 : window.innerHeight / 2;
+        root.style.setProperty("--vt-x", `${x}px`);
+        root.style.setProperty("--vt-y", `${y}px`);
+        root.style.setProperty("--vt-r", `${Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y))}px`);
+        withViewTransition(apply, "theme-vt");
         try {
             localStorage.setItem("theme", next ? "dark" : "light");
         } catch {
@@ -156,7 +170,7 @@ export default function Navbar() {
                         >
                             {dark ? <Sun size={18} /> : <Moon size={18} />}
                         </button>
-                        <a href={profile.resume} className="btn-primary hidden !px-4 !py-2 sm:inline-flex" download>
+                        <a href={profile.resume} className="btn-primary hidden !px-4 !py-2 sm:inline-flex" download data-magnetic>
                             Résumé
                         </a>
                         <button

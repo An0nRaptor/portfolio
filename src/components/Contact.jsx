@@ -105,7 +105,7 @@ export default function Contact() {
                                     Something went wrong. Please email me directly at {profile.email}.
                                 </p>
                             )}
-                            <button type="submit" disabled={status === "sending"} className="btn-primary w-full disabled:opacity-60 sm:w-auto">
+                            <button type="submit" disabled={status === "sending"} className="btn-primary w-full disabled:opacity-60 sm:w-auto" data-magnetic>
                                 {status === "sending" ? "Sending…" : <>Send message <Send size={15} /></>}
                             </button>
                         </form>
