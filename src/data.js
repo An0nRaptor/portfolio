@@ -12,7 +12,7 @@ export const profile = {
         linkedin: "https://www.linkedin.com/in/rahul-yadav-0506501a0/"
     },
     headline:
-        "Frontend engineer building fast, accessible React applications at enterprise scale.",
+        "Frontend engineer specialising in React and micro-frontends.",
     // Cycled one at a time in the hero ("focus: ...").
     focus: ["React", "Micro-frontends", "Performance", "Accessibility", "TypeScript"],
     // The tabbed code card beside the hero text: rahul.ts (an object literal),
@@ -38,12 +38,12 @@ export const profile = {
         ]
     },
     intro:
-        "Senior Software Engineer at Virtusa with nearly 5 years in frontend development. I build customer-facing features on a single-spa micro-frontend platform for a leading US insurance provider, with a focus on performance, accessibility and maintainable code.",
-    aboutTitle: "Building scalable, high-performance interfaces.",
+        "Senior Software Engineer at Virtusa with nearly 5 years of frontend experience. I build React applications ranging from large micro-frontend platforms to full-stack products of my own.",
+    aboutTitle: "React first, with a full-stack toolkit.",
     about: [
-        "I’m a frontend engineer specialising in React, TypeScript and micro-frontend architecture. I currently work as a Senior Software Engineer at Virtusa, building customer-facing features for a leading US insurance client.",
-        "I care about fast, accessible interfaces and maintainable code: reusable component libraries, performance budgets and well-tested releases. I work closely with designers, backend engineers and product owners to take features from first mock-up to production, and I instrument what I ship with analytics so decisions are based on real usage.",
-        "Outside work, I build full-stack apps with React, Node.js and MongoDB, like the projects below, and I’ve contributed to MDN Web Docs."
+        "I work mainly in React and TypeScript. Most of my experience is on large frontend codebases where several teams ship into the same product.",
+        "I’m comfortable taking a feature the whole way: building the interface, connecting it to the API, testing it and checking how it performs after release.",
+        "Outside work I build full-stack apps with Node.js and MongoDB. You can see some of them below. I have also contributed to MDN Web Docs."
     ],
     // `count` stats count up from 0; text-only values decode in instead.
     // `icon` is a key of STAT_ICONS in Sections.jsx.
@@ -62,7 +62,7 @@ export const experience = [
         context: "Leading US insurance client · Customer policy-servicing platform",
         points: [
             "Develop React features across multiple single-spa micro-frontends built on a shared component library and design system.",
-            "Build policy-servicing features in collaboration with backend, UX and product teams, from design hand-off to release.",
+            "Build policy-servicing features with the backend and UX teams, from design hand-off to release.",
             "Implement web analytics tracking with Adobe Analytics and Adobe Launch.",
             "Write Jest unit tests to meet code-quality gates (SonarQube) and support releases through Jenkins CI/CD."
         ],
@@ -74,9 +74,9 @@ export const experience = [
         period: "May 2025 – Dec 2025",
         context: "Enterprise React and Node.js applications",
         points: [
-            "Developed features for enterprise React and Node.js applications and contributed to architecture discussions on scalability and maintainability.",
-            "Built reusable component libraries and micro-frontends used across multiple product lines.",
-            "Applied team coding standards and performance benchmarks through code reviews."
+            "Developed features for enterprise React and Node.js applications and took part in architecture discussions.",
+            "Built reusable components and micro-frontends shared across several product lines.",
+            "Reviewed code against the team’s coding standards and performance benchmarks."
         ],
         stack: ["React", "TypeScript", "Node.js", "Micro-frontends"]
     },
@@ -86,10 +86,10 @@ export const experience = [
         period: "Nov 2021 – May 2025",
         context: "E-commerce platform",
         points: [
-            "Built reusable React components and custom hooks, cutting UI development time by 20% and keeping the interface consistent.",
-            "Improved performance with lazy loading, code splitting and image optimisation, reducing page load time by 40%.",
-            "Partnered with UX and backend teams on UI enhancements that increased user engagement by 25%, integrating product data through RESTful APIs for real-time updates.",
-            "Built responsive layouts with CSS Grid and Flexbox and custom Material-UI themes aligned with brand guidelines.",
+            "Built a shared library of React components and custom hooks, reducing UI development time by 20%.",
+            "Reduced page load time by 40% through lazy loading, code splitting and image optimisation.",
+            "Worked with the UX and backend teams on UI improvements that increased user engagement by 25%.",
+            "Built responsive layouts with CSS Grid, Flexbox and custom Material-UI themes.",
             "Mentored junior developers through code reviews and knowledge-sharing sessions."
         ],
         // Headline numbers from the points above, shown as tiles.
@@ -104,7 +104,7 @@ export const experience = [
 
 // "Currently learning" cards. `icon` is a key of LEARNING_ICONS in Sections.jsx.
 export const learning = [
-    { title: "Next.js", detail: "App Router, server components and streaming, to bring server rendering into my React work.", icon: "next" },
+    { title: "Next.js", detail: "App Router, server components and streaming for server-rendered React apps.", icon: "next" },
     { title: "Docker", detail: "Containerising my Node and Express side projects for repeatable local and CI setups.", icon: "docker" },
     { title: "AWS", detail: "Core services like S3, Lambda and CloudFront for deploying full-stack apps.", icon: "aws" },
     { title: "Generative AI", detail: "Building LLM features into web apps, starting with an AI task generator in FlowSpace on the Claude API.", icon: "ai" }
@@ -145,13 +145,13 @@ export const projects = [
         title: "FlowSpace",
         year: "2026",
         description:
-            "A Trello-style workspace for teams: Kanban board, table and calendar views, roles and invite links. Every change shows up live for teammates, with @mention comments, notifications, checklists, labels, file attachments and email reminders.",
+            "A Trello-style workspace for small teams. Boards, tables and calendars update live for every member, with comments, role-based access and email reminders.",
         problem:
-            "Small teams spread their work across a task board, a chat app and email reminders, and a change made by one person doesn't reach the others until they refresh.",
+            "Small teams often split their work between a task board, a chat app and email reminders. A change made by one person doesn't reach the others until they refresh.",
         video: "flowspace",
         gallery: [
             { src: "flowspace-1", caption: "Project board: drag cards between columns, with labels, due dates and checklist progress on each card" },
-            { src: "flowspace-2", caption: "Workspace overview: tasks by status and priority, and progress per project" }
+            { src: "flowspace-2", caption: "Workspace overview with tasks by status and priority, plus progress per project" }
         ],
         highlights: [
             "Real-time updates over Socket.io, authenticated with the same session cookie as the REST API",
@@ -171,21 +171,21 @@ export const projects = [
         title: "TravelNest Booking",
         year: "2026",
         description:
-            "An Airbnb-style booking platform: map search with live filters, nightly pricing with weekend rates, verified reviews, wishlists and guest–host messaging. Hosts get a dashboard with earnings charts, a pricing calendar and reservations.",
+            "An Airbnb-style booking platform. Guests search on a map and book with nightly and weekend pricing; hosts manage earnings, prices and reservations from their own dashboard.",
         problem:
-            "The first version only listed stays on the home page: no way to search by area, dates or budget, no reviews to trust, and nothing that helped hosts manage pricing or bookings.",
+            "The first version only listed stays on the home page. Guests couldn't search by area, dates or budget or read reviews. Hosts had no tools to manage pricing or bookings.",
         video: "travelnest",
         gallery: [
-            { src: "travelnest-1", caption: "Map search: price clusters zoom in, and the results follow the visible area" },
+            { src: "travelnest-1", caption: "Map search: price clusters zoom in and the results follow the visible area" },
             { src: "travelnest-2", caption: "Listing page with the photo gallery" },
-            { src: "travelnest-3", caption: "Booking panel with nightly pricing, and reviews scored on five aspects" }
+            { src: "travelnest-3", caption: "Booking panel with nightly pricing and reviews scored on five aspects" }
         ],
         compare: {
             before: "tn-before",
             after: "tn-after",
             beforeLabel: "October 2026",
             afterLabel: "December 2026",
-            caption: "Browsing stays: the home-page grid of the first version, and the map search that replaced it"
+            caption: "Browsing stays: the first version's home-page grid compared with the map search that replaced it"
         },
         highlights: [
             "Map search with clustered price pins and a MongoDB 2dsphere query on the visible area",
@@ -205,13 +205,13 @@ export const projects = [
         title: "Pulse",
         year: "2026",
         description:
-            "See how fast a website really is for its visitors, which deploy slowed it down, and what's crashing, with AI suggesting the fix. One script tag collects Core Web Vitals and JavaScript errors; the dashboard compares deploys, maps live visitors and sends alerts to Discord or Slack.",
+            "Real-user performance monitoring for websites. One script tag collects Core Web Vitals and JavaScript errors. The dashboard shows which deploy slowed a site down and uses AI to suggest a fix.",
         problem:
             "Lab tools like Lighthouse test one machine, once. They can't show how fast a site is for real visitors on real devices, or which deploy made it slower.",
         video: "pulse",
         gallery: [
             { src: "pulse-1", caption: "Largest Contentful Paint over time, desktop vs mobile, with deploy markers and an AI explanation" },
-            { src: "pulse-2", caption: "Release comparison: which pages got slower, and which errors are new or fixed between two deploys" },
+            { src: "pulse-2", caption: "Release comparison: pages that got slower and errors that are new or fixed between two deploys" },
             { src: "pulse-3", caption: "JavaScript errors grouped into issues, each with its own trend" }
         ],
         highlights: [
@@ -232,7 +232,7 @@ export const projects = [
         title: "Memories",
         year: "2026",
         description:
-            "A social app for travel moments: photo posts with likes, comments, tags, search, profiles and dark mode. Likes update instantly through optimistic Redux Toolkit Query cache updates.",
+            "A social app for travel photos and the stories behind them. Posts can be tagged with a place and found again on a map. Likes update instantly.",
         problem:
             "Travel photos end up scattered across camera rolls and chats, with no simple place to keep the story behind each one, find it again by place, or share it with friends.",
         highlights: [
@@ -240,7 +240,7 @@ export const projects = [
             "Memory map: tag a place through OpenStreetMap search and the post becomes a photo pin; Leaflet only loads when a map is shown",
             "Saved collections, an “On this day” throwback and a profile timeline grouped by month",
             "Photos compressed in the browser before upload and stored in MongoDB GridFS",
-            "Server-side checks: only authors can edit or delete, inputs are validated, and photo URLs must be the app's own uploads"
+            "Server-side checks: only authors can edit or delete, inputs are validated and photo URLs must be the app's own uploads"
         ],
         video: "memories",
         gallery: [
@@ -258,9 +258,9 @@ export const projects = [
         title: "Blogspace",
         year: "2024, rebuilt 2026",
         description:
-            "A full-stack blogging platform with a block-based rich-text editor, drafts, a writer dashboard with post stats, likes, nested comments and notifications. Hardened API (author-only edits, sanitised content) deployed as serverless functions.",
+            "A full-stack blogging platform with a block-based editor, drafts and a writer dashboard that shows how each post is performing.",
         problem:
-            "Writers need more than a text box: structured posts with images and code, drafts to come back to, and a way to see how each post is doing.",
+            "Writers need more than a text box: structured posts with images and code, drafts to come back to and a way to see how each post is doing.",
         highlights: [
             "Block-based editor (Editor.js): headings, lists, quotes, code, embeds and images",
             "Images upload straight to AWS S3 through signed URLs, so files never pass through the API",

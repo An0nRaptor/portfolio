@@ -52,10 +52,10 @@ export default function Contact() {
                 <div className="relative grid gap-10 md:grid-cols-2 md:gap-12">
                     <div>
                         <p className="eyebrow">Contact</p>
-                        <h2 className="section-title">Let’s build something together.</h2>
+                        <h2 className="section-title">Get in touch.</h2>
                         <BrushStroke />
                         <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-400">
-                            Have a project, a collaboration or a question about my work? I’d be glad to hear from you, and I usually reply within a day.
+                            Have a project in mind or a question about my work? Email me or use the form. I usually reply within a day.
                         </p>
                         <div className="mt-8 space-y-3">
                             <div className="flex min-w-0 items-center gap-2">
