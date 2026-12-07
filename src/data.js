@@ -2,7 +2,7 @@
 
 export const profile = {
     name: "Rahul Yadav",
-    role: "Frontend Developer",
+    role: "Senior Frontend Engineer",
     location: "Pune, India",
     email: "rahulyadavaudi06@gmail.com",
     // Drop the final PDF into /public with this name.
@@ -38,7 +38,7 @@ export const profile = {
         ]
     },
     intro:
-        "Senior Software Engineer at Virtusa with nearly 5 years of experience across Wipro, GlobalLogic and Virtusa. I design and deliver features on a single-spa micro-frontend platform for a leading US insurance provider, with a focus on performance, accessibility and maintainable code.",
+        "Senior Software Engineer at Virtusa with nearly 5 years in frontend development. I build customer-facing features on a single-spa micro-frontend platform for a leading US insurance provider, with a focus on performance, accessibility and maintainable code.",
     aboutTitle: "Building scalable, high-performance interfaces.",
     about: [
         "I’m a frontend engineer specialising in React, TypeScript and micro-frontend architecture. I currently work as a Senior Software Engineer at Virtusa, building customer-facing features for a leading US insurance client.",
