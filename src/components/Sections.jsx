@@ -404,25 +404,30 @@ function FeaturedProject({ project, mediaRef, onOpen }) {
     return (
         <div className="reveal relative" {...preview.handlers}>
             <CropMarks />
-            <TiltCard max={2.5} className="card group grid overflow-hidden lg:grid-cols-[1.25fr_1fr]">
+            {/* Full-width screenshot on top, so it shows uncropped; text below in two columns. */}
+            <TiltCard max={2.5} className="card group overflow-hidden">
                 <ProjectShot
                     project={project}
                     mediaRef={mediaRef}
                     onOpen={onOpen}
                     preview={preview}
-                    sizes="(min-width: 1152px) 620px, (min-width: 1024px) 55vw, 100vw"
-                    className="aspect-[16/9] border-b lg:aspect-auto lg:border-b-0 lg:border-r"
-                    zoom="group-hover:scale-[1.02]"
+                    sizes="(min-width: 1152px) 1088px, 100vw"
+                    className="aspect-[16/9] border-b lg:aspect-[2/1]"
+                    zoom="group-hover:scale-[1.015]"
                 />
-                <div className="flex flex-col p-6 sm:p-8">
-                    <p className="eyebrow">Featured project</p>
-                    <div className="mt-2 flex items-baseline justify-between gap-3">
-                        <h3 className="text-2xl font-bold">{project.title}</h3>
-                        <span className="font-mono text-xs text-slate-600 dark:text-slate-400">{project.year}</span>
+                {/* Small screens: text, highlights, links. Large: highlights fill the right column. */}
+                <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[1fr_1.1fr] lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:gap-y-6">
+                    <div>
+                        <p className="eyebrow">Featured project</p>
+                        <div className="mt-2 flex items-baseline justify-between gap-3">
+                            <h3 className="text-2xl font-bold">{project.title}</h3>
+                            <span className="font-mono text-xs text-slate-600 dark:text-slate-400">{project.year}</span>
+                        </div>
+                        <p className="mt-3 text-[15px] leading-relaxed text-slate-600 dark:text-slate-400">{project.description}</p>
+                        <div className="mt-5"><Tags items={project.stack} /></div>
                     </div>
-                    <p className="mt-3 text-[15px] leading-relaxed text-slate-600 dark:text-slate-400">{project.description}</p>
                     {project.highlights && (
-                        <ul className="mt-5 space-y-2.5">
+                        <ul className="space-y-3 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:border-l lg:border-slate-100 lg:pl-12 dark:lg:border-white/5">
                             {project.highlights.map(h => (
                                 <li key={h} className="flex gap-2.5 text-sm leading-relaxed">
                                     <Check className="mt-0.5 h-4 w-4 flex-none text-accent-600 dark:text-accent-400" aria-hidden="true" />
@@ -431,11 +436,8 @@ function FeaturedProject({ project, mediaRef, onOpen }) {
                             ))}
                         </ul>
                     )}
-                    <div className="mt-6"><Tags items={project.stack} /></div>
-                    <div className="mt-auto pt-6">
-                        <div className="border-t border-slate-100 pt-5 dark:border-white/5">
-                            <ProjectLinks project={project} onOpen={onOpen} />
-                        </div>
+                    <div className="border-t border-slate-100 pt-5 lg:col-start-1 lg:row-start-2 lg:self-end dark:border-white/5">
+                        <ProjectLinks project={project} onOpen={onOpen} />
                     </div>
                 </div>
             </TiltCard>
@@ -531,10 +533,10 @@ export function Projects() {
                 <SectionHeader eyebrow="Projects" title="Things I’ve built">
                     Side projects where I own everything, from the data model to deployment. Open any of them for the full story.
                 </SectionHeader>
-                <div className="mt-12 space-y-6" onPointerEnter={loadDrawer} onFocus={loadDrawer}>
+                <div className="mt-12 space-y-10" onPointerEnter={loadDrawer} onFocus={loadDrawer}>
                     <FeaturedProject project={featured} {...card(0)} />
                     {/* Three columns only when the cards fill whole rows; otherwise two. */}
-                    <div className={`grid gap-6 sm:grid-cols-2 ${rest.length % 3 === 0 ? "lg:grid-cols-3" : ""}`}>
+                    <div className={`grid gap-10 sm:grid-cols-2 ${rest.length % 3 === 0 ? "lg:grid-cols-3" : ""}`}>
                         {rest.map((project, i) => <ProjectCard key={project.title} project={project} {...card(i + 1)} />)}
                     </div>
                 </div>
