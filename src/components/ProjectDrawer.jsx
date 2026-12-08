@@ -88,8 +88,13 @@ export default function ProjectDrawer({ project, index, total, nextTitle, onClos
     const closeBtn = useRef(null);
 
     // Lock page scroll (Lenis too), focus the close button, restore focus on close.
+    // Opened by clicking a screenshot (a mouse-only, aria-hidden button)? Hand
+    // focus back to that card's "Details" button so it never lands on a hidden one.
     useEffect(() => {
-        const returnTo = document.activeElement;
+        const active = document.activeElement;
+        const returnTo = active?.closest?.("[aria-hidden='true']")
+            ? active.closest(".card")?.querySelector("button:not([tabindex='-1'])") ?? active
+            : active;
         const overflow = document.body.style.overflow;
         document.body.style.overflow = "hidden";
         window.__lenis?.stop();
