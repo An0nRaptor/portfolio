@@ -247,7 +247,7 @@ export const projects = [
             { src: "memories-1", caption: "Memory map: every post tagged with a place becomes a photo pin" },
             { src: "memories-2", caption: "Post page with its place on a mini map, likes and comments" }
         ],
-        stack: ["React", "Redux Toolkit", "Material UI", "Express", "MongoDB"],
+        stack: ["React", "Redux Toolkit", "Material-UI", "Express", "MongoDB"],
         image: "memories",
         links: {
             live: "https://create-memories-webapp.netlify.app/",
