@@ -27,7 +27,7 @@ export const profile = {
             { key: "openTo", value: ["collaborations", "side projects"] }
         ],
         now: [
-            "Building an AI task generator into FlowSpace",
+            "Polishing Pulse, my real-user monitoring app",
             "Shipping policy-servicing UIs at Virtusa",
             "Learning the Next.js App Router"
         ],
@@ -62,7 +62,7 @@ export const experience = [
         context: "Leading US insurance client · Customer policy-servicing platform",
         points: [
             "Develop React features across multiple single-spa micro-frontends built on a shared component library and design system.",
-            "Build policy-servicing features with the backend and UX teams, from design hand-off to release.",
+            "Work with the backend and UX teams to take policy-servicing features from design hand-off to release.",
             "Implement web analytics tracking with Adobe Analytics and Adobe Launch.",
             "Write Jest unit tests to meet code-quality gates (SonarQube) and support releases through Jenkins CI/CD."
         ],
@@ -86,7 +86,7 @@ export const experience = [
         period: "Nov 2021 – May 2025",
         context: "E-commerce platform",
         points: [
-            "Built a shared library of React components and custom hooks, reducing UI development time by 20%.",
+            "Built a shared library of React components and custom hooks that cut UI development time by 20%.",
             "Reduced page load time by 40% through lazy loading, code splitting and image optimisation.",
             "Worked with the UX and backend teams on UI improvements that increased user engagement by 25%.",
             "Built responsive layouts with CSS Grid, Flexbox and custom Material-UI themes.",
@@ -107,7 +107,7 @@ export const learning = [
     { title: "Next.js", detail: "App Router, server components and streaming for server-rendered React apps.", icon: "next" },
     { title: "Docker", detail: "Containerising my Node and Express side projects for repeatable local and CI setups.", icon: "docker" },
     { title: "AWS", detail: "Core services like S3, Lambda and CloudFront for deploying full-stack apps.", icon: "aws" },
-    { title: "Generative AI", detail: "Building LLM features into web apps, starting with an AI task generator in FlowSpace on the Claude API.", icon: "ai" }
+    { title: "Generative AI", detail: "Building LLM features with the Claude API, like the task generator in FlowSpace and the fix suggestions in Pulse.", icon: "ai" }
 ];
 
 export const skills = [
@@ -145,9 +145,9 @@ export const projects = [
         title: "FlowSpace",
         year: "2026",
         description:
-            "A Trello-style workspace for small teams. Boards, tables and calendars update live for every member, with comments, role-based access and email reminders.",
+            "A Trello-style workspace for small teams. Boards, tables and calendars update live for every member. It also has comments, role-based access and email reminders.",
         problem:
-            "Small teams often split their work between a task board, a chat app and email reminders. A change made by one person doesn't reach the others until they refresh.",
+            "Small teams often split their work between a task board, a chat app and email reminders. A change made by one person doesn’t reach the others until they refresh.",
         video: "flowspace",
         gallery: [
             { src: "flowspace-1", caption: "Project board: drag cards between columns, with labels, due dates and checklist progress on each card" },
@@ -173,7 +173,7 @@ export const projects = [
         description:
             "An Airbnb-style booking platform. Guests search on a map and book with nightly and weekend pricing; hosts manage earnings, prices and reservations from their own dashboard.",
         problem:
-            "The first version only listed stays on the home page. Guests couldn't search by area, dates or budget or read reviews. Hosts had no tools to manage pricing or bookings.",
+            "The first version only listed stays on the home page. Guests couldn’t search by area, dates or budget. They couldn’t read reviews either. Hosts had no tools to manage pricing or bookings.",
         video: "travelnest",
         gallery: [
             { src: "travelnest-1", caption: "Map search: price clusters zoom in and the results follow the visible area" },
@@ -185,7 +185,7 @@ export const projects = [
             after: "tn-after",
             beforeLabel: "October 2026",
             afterLabel: "December 2026",
-            caption: "Browsing stays: the first version's home-page grid compared with the map search that replaced it"
+            caption: "Browsing stays: the first version’s home-page grid compared with the map search that replaced it"
         },
         highlights: [
             "Map search with clustered price pins and a MongoDB 2dsphere query on the visible area",
@@ -207,7 +207,7 @@ export const projects = [
         description:
             "Real-user performance monitoring for websites. One script tag collects Core Web Vitals and JavaScript errors. The dashboard shows which deploy slowed a site down and uses AI to suggest a fix.",
         problem:
-            "Lab tools like Lighthouse test one machine, once. They can't show how fast a site is for real visitors on real devices, or which deploy made it slower.",
+            "Lab tools like Lighthouse test one machine, once. They can’t show how fast a site is for real visitors on real devices. They also can’t show which deploy made it slower.",
         video: "pulse",
         gallery: [
             { src: "pulse-1", caption: "Largest Contentful Paint over time, desktop vs mobile, with deploy markers and an AI explanation" },
@@ -234,13 +234,13 @@ export const projects = [
         description:
             "A social app for travel photos and the stories behind them. Posts can be tagged with a place and found again on a map. Likes update instantly.",
         problem:
-            "Travel photos end up scattered across camera rolls and chats, with no simple place to keep the story behind each one, find it again by place, or share it with friends.",
+            "Travel photos end up scattered across camera rolls and chats. There’s no simple place to keep the story behind each one, find it again by place or share it with friends.",
         highlights: [
             "Optimistic likes and follows with RTK Query: every cached copy updates instantly and rolls back if the request fails",
             "Memory map: tag a place through OpenStreetMap search and the post becomes a photo pin; Leaflet only loads when a map is shown",
             "Saved collections, an “On this day” throwback and a profile timeline grouped by month",
             "Photos compressed in the browser before upload and stored in MongoDB GridFS",
-            "Server-side checks: only authors can edit or delete, inputs are validated and photo URLs must be the app's own uploads"
+            "Server-side checks: only authors can edit or delete, inputs are validated and photo URLs must be the app’s own uploads"
         ],
         video: "memories",
         gallery: [

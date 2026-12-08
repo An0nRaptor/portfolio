@@ -290,7 +290,7 @@ export function Skills() {
     return (
         <section id="skills" className="section">
             <SectionHeader eyebrow="Skills" title="Tools I use">
-                Strongest in React and modern JavaScript, with enough backend and DevOps to take a feature end to end.
+                Strongest in React and modern JavaScript. I know enough backend and DevOps to take a feature end to end.
             </SectionHeader>
             <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {skills.map((group, i) => (
@@ -531,7 +531,7 @@ export function Projects() {
         <section id="projects" className="border-t border-slate-200 bg-slate-50/70 dark:border-white/5 dark:bg-white/[0.015]">
             <div className="section">
                 <SectionHeader eyebrow="Projects" title="Things I’ve built">
-                    Side projects where I own everything, from the data model to deployment. Open any of them for the full story.
+                    Side projects where I own everything from the data model to deployment. Open any of them for the full story.
                 </SectionHeader>
                 <div className="mt-12 space-y-10" onPointerEnter={loadDrawer} onFocus={loadDrawer}>
                     <FeaturedProject project={featured} {...card(0)} />
