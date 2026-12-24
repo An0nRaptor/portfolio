@@ -61,7 +61,11 @@ export default function Contact() {
                             <div className="flex min-w-0 items-center gap-2">
                                 <a href={`mailto:${profile.email}`} className="inline-flex min-w-0 items-center gap-3 text-sm font-medium [overflow-wrap:anywhere] sm:text-base text-slate-900 hover:text-accent-700 dark:text-white dark:hover:text-accent-400">
                                     <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-slate-100 dark:bg-white/5"><Mail size={18} /></span>
-                                    {profile.email}
+                                    {/* Narrow columns break before the @, not mid-word. */}
+                                    <span>
+                                        {profile.email.split("@")[0]}
+                                        <wbr />@{profile.email.split("@")[1]}
+                                    </span>
                                 </a>
                                 <button onClick={copyEmail} className="flex-none rounded-full p-2.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:hover:bg-white/10 dark:hover:text-white" aria-label="Copy email address" title="Copy email">
                                     {copied ? <Check size={16} /> : <Copy size={16} />}

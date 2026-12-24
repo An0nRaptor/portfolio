@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, Check, ChevronsLeftRight, X } from "lucide-react";
 import { GitHubIcon } from "./Icons.jsx";
 import Picture from "./Picture.jsx";
+import useDark from "../useDark.js";
 
 function reducedMotion() {
     return typeof window === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -53,17 +54,19 @@ function BeforeAfter({ compare, title }) {
 function DrawerMedia({ project }) {
     const [playing, setPlaying] = useState(false);
     const [useVideo, setUseVideo] = useState(false);
+    const dark = useDark();
+    const file = project.dark && dark ? `${project.video}-dark` : project.video;
     useEffect(() => {
         setPlaying(false);
         setUseVideo(!!project.video && !reducedMotion() && !navigator.connection?.saveData);
     }, [project]);
     return (
         <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-slate-200 bg-slate-100 dark:border-white/10 dark:bg-white/5" style={{ viewTransitionName: "project-media" }}>
-            <Picture name={project.image} sizes="(min-width: 768px) 640px, 100vw" alt={`${project.title} screenshot`} width={1440} height={810} eager className="h-full w-full object-cover object-left-top" />
+            <Picture name={project.image} dark={project.dark} sizes="(min-width: 768px) 640px, 100vw" alt={`${project.title} screenshot`} width={1440} height={810} eager className="h-full w-full object-cover object-left-top" />
             {useVideo && (
-                <video key={project.video} muted loop playsInline autoPlay aria-hidden="true" tabIndex={-1} onPlaying={() => setPlaying(true)} className={`preview-video ${playing ? "is-playing" : ""}`}>
-                    <source src={`/video/${project.video}.webm`} type="video/webm" />
-                    <source src={`/video/${project.video}.mp4`} type="video/mp4" />
+                <video key={file} muted loop playsInline autoPlay aria-hidden="true" tabIndex={-1} onPlaying={() => setPlaying(true)} className={`preview-video ${playing ? "is-playing" : ""}`}>
+                    <source src={`/video/${file}.webm`} type="video/webm" />
+                    <source src={`/video/${file}.mp4`} type="video/mp4" />
                 </video>
             )}
         </div>
@@ -83,6 +86,7 @@ function DrawerSection({ title, children }) {
 // View Transitions in Projects (the card's screenshot grows into this panel);
 // `cssMotion` is the fallback slide for browsers without them.
 export default function ProjectDrawer({ project, index, total, nextTitle, onClose, onNext, cssMotion }) {
+    const dark = useDark();
     const panel = useRef(null);
     const body = useRef(null);
     const closeBtn = useRef(null);
@@ -220,7 +224,7 @@ export default function ProjectDrawer({ project, index, total, nextTitle, onClos
                             <div className="space-y-6">
                                 {project.gallery.map(g => (
                                     <figure key={g.src}>
-                                        <img src={`/img/gallery/${g.src}.webp`} alt={g.caption} loading="lazy" decoding="async" width={1280} height={720} className="w-full rounded-xl border border-slate-200 bg-slate-100 dark:border-white/10 dark:bg-white/5" />
+                                        <img src={`/img/gallery/${g.src}${project.dark && dark ? "-dark" : ""}.webp`} alt={g.caption} loading="lazy" decoding="async" width={1280} height={720} className="w-full rounded-xl border border-slate-200 bg-slate-100 dark:border-white/10 dark:bg-white/5" />
                                         <figcaption className="mt-2.5 text-sm text-slate-600 dark:text-slate-400">{g.caption}</figcaption>
                                     </figure>
                                 ))}

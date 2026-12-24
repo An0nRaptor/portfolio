@@ -1,4 +1,5 @@
 import { useCallback, useRef, useState } from "react";
+import useDark from "./useDark.js";
 
 // Hover previews only where they make sense: a mouse, motion allowed and no
 // data-saver. Touch screens keep the still image.
@@ -13,8 +14,11 @@ function canPreview() {
 // while the card is hovered. The clip starts downloading when the card comes
 // close to the screen, so a hover plays it straight away; it fades in only
 // once it is actually playing, so a slow network just shows the still image.
+// `hasDark` clips also come as /video/<name>-dark.* for the dark theme.
 // Returns props for the card (a ref and pointer handlers) and the <video>.
-export default function usePreview(name) {
+export default function usePreview(name, hasDark = false) {
+    const dark = useDark();
+    const file = hasDark && dark ? `${name}-dark` : name;
     const video = useRef(null);
     const observer = useRef(null);
     const hovering = useRef(false);
@@ -59,6 +63,7 @@ export default function usePreview(name) {
 
     const clip = armed ? (
         <video
+            key={file}
             ref={video}
             muted
             loop
@@ -70,8 +75,8 @@ export default function usePreview(name) {
             onPlaying={() => hovering.current && setPlaying(true)}
             className={`preview-video ${playing ? "is-playing" : ""}`}
         >
-            <source src={`/video/${name}.webm`} type="video/webm" />
-            <source src={`/video/${name}.mp4`} type="video/mp4" />
+            <source src={`/video/${file}.webm`} type="video/webm" />
+            <source src={`/video/${file}.mp4`} type="video/mp4" />
         </video>
     ) : null;
 

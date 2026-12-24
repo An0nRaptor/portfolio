@@ -70,38 +70,8 @@ export function CountUp({ to, prefix = "", suffix = "", duration = 1400, delay =
 
 const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&";
 
-// Text that resolves letter by letter from random glyphs when scrolled into view.
-export function DecodeText({ text, duration = 900, delay = 150 }) {
-    const ref = useRef(null);
-    const timer = useRef(0);
-    const [shown, setShown] = useState(text);
-    useFirstView(ref, phase => {
-        const scramble = done =>
-            text
-                .split("")
-                .map((ch, i) => (i < done ? ch : GLYPHS[Math.floor(Math.random() * GLYPHS.length)]))
-                .join("");
-        if (phase === "reset") {
-            setShown(scramble(0));
-            return () => clearInterval(timer.current);
-        }
-        const start = performance.now() + delay;
-        timer.current = setInterval(() => {
-            const p = Math.min(Math.max((performance.now() - start) / duration, 0), 1);
-            setShown(scramble(Math.floor(p * text.length)));
-            if (p >= 1) clearInterval(timer.current);
-        }, 45);
-    });
-    return (
-        <span ref={ref}>
-            <span aria-hidden="true">{shown}</span>
-            <span className="sr-only">{text}</span>
-        </span>
-    );
-}
-
 // Cycles through words, each one decoding in from random glyphs (left to
-// right), like DecodeText. Unresolved glyphs show in the accent colour.
+// right). Unresolved glyphs show in the accent colour.
 // Reduced motion just swaps the words.
 export function ScrambleWords({ words, holdMs = 2200, decodeMs = 650 }) {
     const [state, setState] = useState({ word: words[0], done: words[0].length, noise: "" });

@@ -45,12 +45,12 @@ export const profile = {
         "I’m comfortable taking a feature the whole way: building the interface, connecting it to the API, testing it and checking how it performs after release.",
         "Outside work I build full-stack apps with Node.js and MongoDB. You can see some of them below. I have also contributed to MDN Web Docs."
     ],
-    // `count` stats count up from 0; text-only values decode in instead.
+    // Each `count` counts up from 0.
     // `icon` is a key of STAT_ICONS in Sections.jsx.
     stats: [
         { value: "~5", count: 5, prefix: "~", label: "Years of professional experience", icon: "experience" },
         { value: "40%", count: 40, suffix: "%", label: "Faster page loads delivered", icon: "speed" },
-        { value: "MFE", label: "Micro-frontend platform experience", icon: "architecture" }
+        { value: "5", count: 5, label: "Full-stack projects live", icon: "projects" }
     ]
 };
 
@@ -92,23 +92,12 @@ export const experience = [
             "Built responsive layouts with CSS Grid, Flexbox and custom Material-UI themes.",
             "Mentored junior developers through code reviews and knowledge-sharing sessions."
         ],
-        // Headline numbers from the points above, shown as tiles.
-        metrics: [
-            { count: 40, suffix: "%", label: "faster page loads" },
-            { count: 25, suffix: "%", label: "more user engagement" },
-            { count: 20, suffix: "%", label: "less UI dev time" }
-        ],
         stack: ["React", "Redux", "Material-UI", "REST APIs", "CSS Grid/Flexbox"]
     }
 ];
 
-// "Currently learning" cards. `icon` is a key of LEARNING_ICONS in Sections.jsx.
-export const learning = [
-    { title: "Next.js", detail: "App Router, server components and streaming for server-rendered React apps.", icon: "next" },
-    { title: "Docker", detail: "Containerising my Node and Express side projects for repeatable local and CI setups.", icon: "docker" },
-    { title: "AWS", detail: "Core services like S3, Lambda and CloudFront for deploying full-stack apps.", icon: "aws" },
-    { title: "Generative AI", detail: "Building LLM features with the Claude API, like the task generator in FlowSpace and the fix suggestions in Pulse.", icon: "ai" }
-];
+// "Currently learning" line under the skills.
+export const learning = ["Next.js", "Docker", "AWS", "Generative AI"];
 
 export const skills = [
     {
@@ -139,6 +128,8 @@ export const skills = [
 //   problem   one or two sentences on what the project solves
 //   video     base name of a short hover clip in /public/video (name.webm + name.mp4)
 //   gallery   extra screens from /public/img/gallery/<src>.webp, with captions
+//   dark      true when the image, clip and gallery also have dark versions
+//             (name-dark-640.webp, name-dark.webm, src-dark.webp)
 //   compare   optional before/after pair (images in /public/img/gallery)
 export const projects = [
     {
@@ -149,6 +140,7 @@ export const projects = [
         problem:
             "Small teams often split their work between a task board, a chat app and email reminders. A change made by one person doesn’t reach the others until they refresh.",
         video: "flowspace",
+        dark: true,
         gallery: [
             { src: "flowspace-1", caption: "Project board: drag cards between columns, with labels, due dates and checklist progress on each card" },
             { src: "flowspace-2", caption: "Workspace overview with tasks by status and priority, plus progress per project" }
@@ -209,6 +201,7 @@ export const projects = [
         problem:
             "Lab tools like Lighthouse test one machine, once. They can’t show how fast a site is for real visitors on real devices. They also can’t show which deploy made it slower.",
         video: "pulse",
+        dark: true,
         gallery: [
             { src: "pulse-1", caption: "Largest Contentful Paint over time, desktop vs mobile, with deploy markers and an AI explanation" },
             { src: "pulse-2", caption: "Release comparison: pages that got slower and errors that are new or fixed between two deploys" },

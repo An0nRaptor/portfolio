@@ -1,17 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { ArrowRight, ArrowUpRight, ArrowUp, Boxes, BriefcaseBusiness, Check, Cloud, Container, Download, Gauge, Layers, MapPin, Mail, PanelRightOpen, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ArrowUp, BriefcaseBusiness, Check, Download, Gauge, MapPin, Mail, PanelRightOpen, Rocket } from "lucide-react";
 import { profile, experience, skills, projects, credentials, learning } from "../data.js";
 import { GitHubIcon, LinkedInIcon, SkillIcon } from "./Icons.jsx";
-import { BrushStroke, CodeCard, CountUp, CropMarks, DecodeText, InkText, ScrambleWords, TiltCard } from "./Motion.jsx";
+import { BrushStroke, CodeCard, CountUp, CropMarks, InkText, ScrambleWords, TiltCard } from "./Motion.jsx";
 import Picture from "./Picture.jsx";
 import usePreview from "../usePreview.jsx";
 import useParallax from "../useParallax.js";
 import { canTransition, withViewTransition } from "../viewTransition.js";
 
 // Icon keys used in data.js.
-const STAT_ICONS = { experience: BriefcaseBusiness, speed: Gauge, architecture: Boxes };
-const LEARNING_ICONS = { next: Layers, docker: Container, aws: Cloud, ai: Sparkles };
+const STAT_ICONS = { experience: BriefcaseBusiness, speed: Gauge, projects: Rocket };
 
 function SectionHeader({ eyebrow, title, children }) {
     return (
@@ -130,7 +129,7 @@ export function About() {
                                 <div className="flex flex-1 items-baseline justify-between gap-4 sm:flex-col-reverse sm:gap-1">
                                     <p className="text-sm text-slate-600 dark:text-slate-400">{s.label}</p>
                                     <p className="bg-gradient-to-r from-slate-900 to-accent-700 bg-clip-text font-display text-3xl font-extrabold text-transparent sm:text-5xl dark:from-white dark:to-accent-300">
-                                        {s.count != null ? <CountUp to={s.count} prefix={s.prefix} suffix={s.suffix} /> : <DecodeText text={s.value} />}
+                                        <CountUp to={s.count} prefix={s.prefix} suffix={s.suffix} />
                                     </p>
                                 </div>
                             </TiltCard>
@@ -251,18 +250,6 @@ export function Experience() {
                                     <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">{job.context}</p>
                                 </div>
                                 <div>
-                                    {job.metrics && (
-                                        <ul className="mb-6 grid grid-cols-3 gap-3">
-                                            {job.metrics.map(m => (
-                                                <li key={m.label} className="rounded-xl border border-accent-200/70 bg-accent-50/60 px-3 py-3 dark:border-accent-500/20 dark:bg-accent-500/[0.06]">
-                                                    <p className="font-display text-2xl font-extrabold text-accent-700 sm:text-3xl dark:text-accent-300">
-                                                        <CountUp to={m.count} suffix={m.suffix} />
-                                                    </p>
-                                                    <p className="mt-0.5 text-xs leading-snug text-slate-600 dark:text-slate-400">{m.label}</p>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    )}
                                     <ul className="space-y-3">
                                         {job.points.map(point => (
                                             <li key={point.slice(0, 32)} className="flex gap-3 text-[15px] leading-relaxed">
@@ -288,67 +275,36 @@ export function Experience() {
 
 export function Skills() {
     return (
-        <section id="skills" className="section">
-            <SectionHeader eyebrow="Skills" title="Tools I use">
-                Strongest in React and modern JavaScript. I know enough backend and DevOps to take a feature end to end.
-            </SectionHeader>
-            <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {skills.map((group, i) => (
-                    <div key={group.group} className={`reveal card p-5 sm:p-6 ${i === 0 ? "sm:col-span-2 lg:col-span-1 lg:row-span-2" : ""}`}>
-                        <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">{group.group}</h3>
-                        <ul className="mt-4 flex flex-wrap gap-2">
-                            {group.items.map(item => (
-                                <li key={item} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-800 dark:border-white/10 dark:text-slate-200">
-                                    <SkillIcon name={item} />
-                                    {item}
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                ))}
-            </div>
-        </section>
-    );
-}
-
-export function Learning() {
-    return (
-        <section aria-labelledby="learning-title" className="mx-auto max-w-content px-5 pb-20 sm:px-8 md:pb-28">
-            <div className="reveal flex flex-wrap items-end justify-between gap-4">
-                <div>
-                    <p className="eyebrow inline-flex items-center gap-2">
-                        <span className="relative flex h-2 w-2">
-                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-400 opacity-75 motion-reduce:hidden" />
-                            <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-500" />
-                        </span>
-                        Now
-                    </p>
-                    <h2 id="learning-title" className="section-title">Currently learning</h2>
-                    <BrushStroke />
+        <section id="skills" className="border-y border-slate-200 bg-slate-50/70 dark:border-white/5 dark:bg-white/[0.015]">
+            <div className="section">
+                <SectionHeader eyebrow="Skills" title="Tools I use">
+                    Strongest in React and modern JavaScript. I know enough backend and DevOps to take a feature end to end.
+                </SectionHeader>
+                <div className="mt-8 grid gap-3 sm:mt-12 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+                    {skills.map((group, i) => (
+                        <div key={group.group} className={`reveal card p-4 sm:p-6 ${i === 0 ? "sm:col-span-2 lg:col-span-1 lg:row-span-2" : ""}`}>
+                            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-600 sm:text-sm dark:text-slate-400">{group.group}</h3>
+                            <ul className="mt-3 flex flex-wrap gap-1.5 sm:mt-4 sm:gap-2">
+                                {group.items.map(item => (
+                                    <li key={item} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-2 py-1 text-[13px] font-medium text-slate-800 sm:gap-2 sm:px-3 sm:py-1.5 sm:text-sm dark:border-white/10 dark:text-slate-200">
+                                        <SkillIcon name={item} />
+                                        {item}
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))}
                 </div>
-                <p className="max-w-sm text-sm leading-relaxed text-slate-600 dark:text-slate-400">What I’m picking up next, mostly by building with it in side projects.</p>
+                <p className="reveal mt-6 flex items-baseline gap-2.5 text-sm leading-relaxed text-slate-600 sm:mt-8 dark:text-slate-400">
+                    <span aria-hidden="true" className="relative flex h-2 w-2 flex-none">
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-400 opacity-75 motion-reduce:hidden" />
+                        <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-500" />
+                    </span>
+                    <span>
+                        Currently learning: <span className="font-medium text-slate-900 dark:text-slate-200">{learning.join(" · ")}</span>
+                    </span>
+                </p>
             </div>
-            <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {learning.map(item => {
-                    const Icon = LEARNING_ICONS[item.icon] || Sparkles;
-                    return (
-                        <li key={item.title} className="reveal">
-                            <TiltCard as="div" max={5} className="card h-full p-5">
-                                <div className="flex items-center justify-between">
-                                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-50 text-accent-700 ring-1 ring-accent-200 dark:bg-accent-500/10 dark:text-accent-300 dark:ring-accent-500/25">
-                                        <Icon size={19} aria-hidden="true" />
-                                    </span>
-                                    <span className="rounded-full border border-dashed border-accent-400/60 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-accent-700 dark:text-accent-300">
-                                        In progress
-                                    </span>
-                                </div>
-                                <h3 className="mt-4 text-base font-bold">{item.title}</h3>
-                                <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{item.detail}</p>
-                            </TiltCard>
-                        </li>
-                    );
-                })}
-            </ul>
         </section>
     );
 }
@@ -388,7 +344,7 @@ function Tags({ items }) {
 function ProjectShot({ project, mediaRef, onOpen, preview, sizes, className, zoom }) {
     return (
         <div ref={mediaRef} className={`relative overflow-hidden border-slate-200 bg-slate-100 dark:border-white/10 dark:bg-white/5 ${className}`}>
-            <Picture name={project.image} sizes={sizes} alt={`${project.title} screenshot`} width={1440} height={810} className={`h-full w-full object-cover object-left-top transition duration-500 ${zoom}`} />
+            <Picture name={project.image} dark={project.dark} sizes={sizes} alt={`${project.title} screenshot`} width={1440} height={810} className={`h-full w-full object-cover object-left-top transition duration-500 ${zoom}`} />
             {preview.clip}
             <button type="button" tabIndex={-1} aria-hidden="true" onClick={onOpen} className="shot-open absolute inset-0 z-[2] cursor-pointer">
                 <span className="shot-pill">
@@ -400,7 +356,7 @@ function ProjectShot({ project, mediaRef, onOpen, preview, sizes, className, zoo
 }
 
 function FeaturedProject({ project, mediaRef, onOpen }) {
-    const preview = usePreview(project.video);
+    const preview = usePreview(project.video, project.dark);
     return (
         <div className="reveal relative" {...preview.handlers}>
             <CropMarks />
@@ -428,8 +384,9 @@ function FeaturedProject({ project, mediaRef, onOpen }) {
                     </div>
                     {project.highlights && (
                         <ul className="space-y-3 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:border-l lg:border-slate-100 lg:pl-12 dark:lg:border-white/5">
-                            {project.highlights.map(h => (
-                                <li key={h} className="flex gap-2.5 text-sm leading-relaxed">
+                            {/* Phones get the first three; Details has them all. */}
+                            {project.highlights.map((h, i) => (
+                                <li key={h} className={`${i > 2 ? "hidden sm:flex" : "flex"} gap-2.5 text-sm leading-relaxed`}>
                                     <Check className="mt-0.5 h-4 w-4 flex-none text-accent-600 dark:text-accent-400" aria-hidden="true" />
                                     <span>{h}</span>
                                 </li>
@@ -446,7 +403,7 @@ function FeaturedProject({ project, mediaRef, onOpen }) {
 }
 
 function ProjectCard({ project, mediaRef, onOpen }) {
-    const preview = usePreview(project.video);
+    const preview = usePreview(project.video, project.dark);
     return (
         <div className="reveal relative h-full" {...preview.handlers}>
             <CropMarks />
@@ -528,12 +485,12 @@ export function Projects() {
     const card = i => ({ mediaRef: el => (media.current[i] = el), onOpen: () => openAt(i) });
 
     return (
-        <section id="projects" className="border-t border-slate-200 bg-slate-50/70 dark:border-white/5 dark:bg-white/[0.015]">
+        <section id="projects">
             <div className="section">
                 <SectionHeader eyebrow="Projects" title="Things I’ve built">
                     Side projects where I own everything from the data model to deployment. Open any of them for the full story.
                 </SectionHeader>
-                <div className="mt-12 space-y-10" onPointerEnter={loadDrawer} onFocus={loadDrawer}>
+                <div className="mt-8 space-y-10 sm:mt-12" onPointerEnter={loadDrawer} onFocus={loadDrawer}>
                     <FeaturedProject project={featured} {...card(0)} />
                     {/* Three columns only when the cards fill whole rows; otherwise two. */}
                     <div className={`grid gap-10 sm:grid-cols-2 ${rest.length % 3 === 0 ? "lg:grid-cols-3" : ""}`}>

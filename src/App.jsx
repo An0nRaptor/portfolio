@@ -1,5 +1,5 @@
 import Navbar from "./components/Navbar.jsx";
-import { Hero, About, Experience, Skills, Learning, Projects, Credentials, Footer } from "./components/Sections.jsx";
+import { Hero, About, Experience, Projects, Skills, Credentials, Footer } from "./components/Sections.jsx";
 import Contact from "./components/Contact.jsx";
 import Background from "./components/Background.jsx";
 import useReveal from "./useReveal.js";
@@ -23,9 +23,8 @@ export default function App() {
                 <Hero />
                 <About />
                 <Experience />
-                <Skills />
-                <Learning />
                 <Projects />
+                <Skills />
                 <Credentials />
                 <Contact />
             </main>
