@@ -35,7 +35,7 @@ export function Hero() {
                 <span className="aurora-b" />
             </div>
 
-            <div className="relative mx-auto grid max-w-content items-center gap-14 px-5 pb-16 pt-28 sm:px-8 md:pb-20 md:pt-32 lg:grid-cols-[1.2fr_1fr] lg:gap-12 lg:pt-28">
+            <div className="relative mx-auto grid max-w-content items-center gap-14 px-5 pb-8 pt-28 sm:px-8 md:pb-10 md:pt-32 lg:grid-cols-[1.2fr_1fr] lg:gap-12 lg:pt-28">
                 <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
                     <p className="hero-in inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-slate-200 bg-white/70 px-3 py-1 text-xs font-medium text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">
                         <span className="relative flex h-1.5 w-1.5">
@@ -105,7 +105,7 @@ export function Hero() {
 
 export function About() {
     return (
-        <section id="about" className="section">
+        <section id="about" className="section !pt-12 md:!pt-16">
             <div className="grid gap-10 md:grid-cols-[1fr_1.3fr] md:gap-12">
                 <SectionHeader eyebrow="About" title={profile.aboutTitle} />
                 <div className="reveal space-y-5 text-base leading-relaxed text-slate-600 dark:text-slate-400">
@@ -250,14 +250,7 @@ export function Experience() {
                                     <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">{job.context}</p>
                                 </div>
                                 <div>
-                                    <ul className="space-y-3">
-                                        {job.points.map(point => (
-                                            <li key={point.slice(0, 32)} className="flex gap-3 text-[15px] leading-relaxed">
-                                                <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 flex-none rounded-full bg-accent-500" />
-                                                <span><HighlightNumbers text={point} /></span>
-                                            </li>
-                                        ))}
-                                    </ul>
+                                    <JobPoints points={job.points} company={job.company} />
                                     <div className="mt-5 flex flex-wrap gap-2">
                                         {job.stack.map(t => (
                                             <span key={t} className="tag">{t}</span>
@@ -273,6 +266,31 @@ export function Experience() {
     );
 }
 
+// Phones show the first 3 points of a job; "Show more" reveals the rest. Desktop always shows all.
+const PHONE_POINTS = 3;
+function JobPoints({ points, company }) {
+    const [expanded, setExpanded] = useState(false);
+    const extra = points.length - PHONE_POINTS;
+    return (
+        <>
+            <ul className="space-y-3">
+                {points.map((point, i) => (
+                    <li key={point.slice(0, 32)} className={`flex gap-3 text-[15px] leading-relaxed ${i >= PHONE_POINTS && !expanded ? "max-md:hidden" : ""}`}>
+                        <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 flex-none rounded-full bg-accent-500" />
+                        <span><HighlightNumbers text={point} /></span>
+                    </li>
+                ))}
+            </ul>
+            {extra > 0 && (
+                <button type="button" onClick={() => setExpanded(e => !e)} aria-expanded={expanded} className="mt-3 text-sm font-semibold text-accent-700 hover:text-accent-900 md:hidden dark:text-accent-300 dark:hover:text-accent-200">
+                    {expanded ? "Show less" : `Show ${extra} more`}
+                    <span className="sr-only"> about {company}</span>
+                </button>
+            )}
+        </>
+    );
+}
+
 export function Skills() {
     return (
         <section id="skills" className="border-y border-slate-200 bg-slate-50/70 dark:border-white/5 dark:bg-white/[0.015]">
@@ -282,7 +300,7 @@ export function Skills() {
                 </SectionHeader>
                 <div className="mt-8 grid gap-3 sm:mt-12 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
                     {skills.map((group, i) => (
-                        <div key={group.group} className={`reveal card p-4 sm:p-6 ${i === 0 ? "sm:col-span-2 lg:col-span-1 lg:row-span-2" : ""}`}>
+                        <div key={group.group} className={`reveal card p-4 sm:p-6 ${i === 0 ? "sm:col-span-2 lg:col-span-1 lg:row-span-2" : ""} ${i === skills.length - 1 ? "sm:col-span-2" : ""}`}>
                             <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-600 sm:text-sm dark:text-slate-400">{group.group}</h3>
                             <ul className="mt-3 flex flex-wrap gap-1.5 sm:mt-4 sm:gap-2">
                                 {group.items.map(item => (

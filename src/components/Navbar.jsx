@@ -85,7 +85,12 @@ export default function Navbar() {
     useEffect(() => {
         const sections = LINKS.map(l => document.querySelector(l.href)).filter(Boolean);
         const observer = new IntersectionObserver(
-            entries => entries.forEach(e => e.isIntersecting && setActive(`#${e.target.id}`)),
+            entries =>
+                entries.forEach(e => {
+                    const id = `#${e.target.id}`;
+                    if (e.isIntersecting) setActive(id);
+                    else setActive(a => (a === id ? "" : a));
+                }),
             { rootMargin: "-45% 0px -50% 0px" }
         );
         sections.forEach(s => observer.observe(s));

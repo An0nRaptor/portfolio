@@ -733,3 +733,10 @@ html.lenis {
         transition: none;
     }
 }
+
+/* Corner marks float in the margins between stacked cards on phones, so hide them there. */
+@media (max-width: 639px) {
+    .crop {
+        display: none;
+    }
+}

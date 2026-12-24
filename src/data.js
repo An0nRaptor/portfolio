@@ -105,12 +105,8 @@ export const skills = [
         items: ["React", "TypeScript", "JavaScript (ES6+)", "Redux", "TanStack Query", "React Router", "single-spa", "HTML5", "CSS3", "Tailwind CSS", "Material-UI", "Styled Components", "shadcn/ui"]
     },
     {
-        group: "Testing & Quality",
-        items: ["Jest", "React Testing Library", "ESLint", "SonarQube", "Cross-browser testing"]
-    },
-    {
-        group: "Analytics",
-        items: ["Adobe Analytics", "Adobe Launch"]
+        group: "Testing, Quality & Analytics",
+        items: ["Jest", "React Testing Library", "ESLint", "SonarQube", "Cross-browser testing", "Adobe Analytics", "Adobe Launch"]
     },
     {
         group: "Backend & Data",
