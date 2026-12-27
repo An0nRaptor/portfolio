@@ -66,6 +66,22 @@ test("project details open and close with Escape", async ({ page }) => {
     await expect(drawer).toHaveCount(0);
 });
 
+test("closing details mid-animation logs no error", async ({ page }) => {
+    const details = page.locator("#projects").getByRole("button", { name: /details/i }).first();
+    await details.scrollIntoViewIfNeeded();
+    // Press Escape in the same moment the drawer appears.
+    await page.evaluate(() => {
+        new MutationObserver((_, observer) => {
+            if (!document.querySelector("[aria-labelledby='drawer-title']")) return;
+            observer.disconnect();
+            setTimeout(() => document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })));
+        }).observe(document.body, { childList: true, subtree: true });
+    });
+    await details.click();
+    await page.waitForTimeout(1200);
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("command palette opens with Ctrl+K and filters", async ({ page }) => {
     await page.keyboard.press("Control+k");
     const palette = page.getByRole("dialog", { name: "Command palette" });
