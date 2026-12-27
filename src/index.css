@@ -577,6 +577,20 @@ html.lenis {
 .preview-video.is-playing {
     opacity: 1;
 }
+/* Secondary skills: grey icon, brand colour on hover. */
+.skill-quiet svg {
+    filter: grayscale(1);
+    opacity: 0.7;
+    transition: filter 0.2s ease, opacity 0.2s ease;
+}
+.dark .skill-quiet svg {
+    filter: grayscale(1) brightness(2);
+}
+.skill-quiet:hover svg,
+.dark .skill-quiet:hover svg {
+    filter: none;
+    opacity: 1;
+}
 /* "View details" pill on the screenshot, shown on hover. */
 .shot-pill {
     position: absolute;

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { ArrowRight, ArrowUpRight, ArrowUp, BriefcaseBusiness, Check, Download, Gauge, MapPin, Mail, PanelRightOpen, Rocket } from "lucide-react";
-import { profile, experience, skills, projects, credentials, learning } from "../data.js";
+import { profile, experience, coreSkills, skills, projects, credentials, learning } from "../data.js";
 import { GitHubIcon, LinkedInIcon, SkillIcon } from "./Icons.jsx";
 import { BrushStroke, CodeCard, CountUp, CropMarks, InkText, ScrambleWords, TiltCard } from "./Motion.jsx";
 import Picture from "./Picture.jsx";
@@ -12,6 +12,13 @@ import { canTransition, withViewTransition } from "../viewTransition.js";
 
 // Icon keys used in data.js.
 const STAT_ICONS = { experience: BriefcaseBusiness, speed: Gauge, projects: Rocket };
+
+// Keeps hyphenated words like "full-stack" on one line.
+function KeepHyphens({ text }) {
+    return text.split(/(\S+-\S+)/).map((part, i) =>
+        i % 2 ? <span key={i} className="whitespace-nowrap">{part}</span> : part
+    );
+}
 
 function SectionHeader({ eyebrow, title, children }) {
     return (
@@ -65,7 +72,7 @@ export function Hero() {
                             <ScrambleWords words={profile.focus} />
                         </span>
                     </p>
-                    <p className="hero-in mt-4 max-w-[36rem] text-pretty text-base leading-relaxed text-slate-600 sm:text-[17px] dark:text-slate-400" style={{ animationDelay: "480ms" }}>{profile.intro}</p>
+                    <p className="hero-in mt-4 max-w-[36rem] text-pretty text-base leading-relaxed text-slate-600 sm:text-[17px] dark:text-slate-400" style={{ animationDelay: "480ms" }}><KeepHyphens text={profile.intro} /></p>
                     <div className="hero-in mt-7 flex flex-wrap items-center justify-center gap-3 lg:justify-start" style={{ animationDelay: "560ms" }}>
                         <a href="#projects" className="btn-primary" data-magnetic="strong">
                             View my work <ArrowRight size={16} />
@@ -108,7 +115,7 @@ export function About() {
     return (
         <section id="about" className="section !pt-12 md:!pt-16">
             <div className="grid gap-10 md:grid-cols-[1fr_1.3fr] md:gap-12">
-                <SectionHeader eyebrow="About" title={profile.aboutTitle} />
+                <SectionHeader eyebrow="About" title={<KeepHyphens text={profile.aboutTitle} />} />
                 <div className="reveal space-y-5 text-base leading-relaxed text-slate-600 dark:text-slate-400">
                     {profile.about.map(p => (
                         <InkText key={p.slice(0, 24)} text={p} />
@@ -127,7 +134,7 @@ export function About() {
                                         <Icon size={20} aria-hidden="true" />
                                     </span>
                                 )}
-                                <div className="flex flex-1 items-baseline justify-between gap-4 sm:flex-col-reverse sm:gap-1">
+                                <div className="flex flex-1 items-center justify-between gap-4 sm:flex-col-reverse sm:items-start sm:gap-1">
                                     <p className="text-sm text-slate-600 dark:text-slate-400">{s.label}</p>
                                     <p className="bg-gradient-to-r from-slate-900 to-accent-700 bg-clip-text font-display text-3xl font-extrabold text-transparent sm:text-5xl dark:from-white dark:to-accent-300">
                                         <CountUp to={s.count} prefix={s.prefix} suffix={s.suffix} />
@@ -147,7 +154,7 @@ function HighlightNumbers({ text }) {
     return text.split(/(\d+%)/).map((part, i) =>
         /^\d+%$/.test(part) ? (
              
-            <strong key={i} className="rounded bg-accent-50 px-1 font-bold text-accent-800 dark:bg-accent-500/10 dark:text-accent-300">
+            <strong key={i} className="-mx-0.5 rounded bg-accent-50 px-0.5 font-bold text-accent-800 dark:bg-accent-500/10 dark:text-accent-300">
                 {part}
             </strong>
         ) : (
@@ -278,7 +285,7 @@ function JobPoints({ points, company }) {
                 {points.map((point, i) => (
                     <li key={point.slice(0, 32)} className={`flex gap-3 text-[15px] leading-relaxed ${i >= PHONE_POINTS && !expanded ? "max-md:hidden" : ""}`}>
                         <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 flex-none rounded-full bg-accent-500" />
-                        <span><HighlightNumbers text={point} /></span>
+                        <span className="text-pretty"><HighlightNumbers text={point} /></span>
                     </li>
                 ))}
             </ul>
@@ -299,13 +306,22 @@ export function Skills() {
                 <SectionHeader eyebrow="Skills" title="Tools I use">
                     Strongest in React and modern JavaScript. I know enough backend and DevOps to take a feature end to end.
                 </SectionHeader>
-                <div className="mt-8 grid gap-3 sm:mt-12 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
-                    {skills.map((group, i) => (
-                        <div key={group.group} className={`reveal card p-4 sm:p-6 ${i === 0 ? "sm:col-span-2 lg:col-span-1 lg:row-span-2" : ""} ${i === skills.length - 1 ? "sm:col-span-2" : ""}`}>
-                            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-600 sm:text-sm dark:text-slate-400">{group.group}</h3>
-                            <ul className="mt-3 flex flex-wrap gap-1.5 sm:mt-4 sm:gap-2">
-                                {group.items.map(item => (
-                                    <li key={item} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-2 py-1 text-[13px] font-medium text-slate-800 sm:gap-2 sm:px-3 sm:py-1.5 sm:text-sm dark:border-white/10 dark:text-slate-200">
+                <ul className="mt-8 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-4 lg:grid-cols-4" aria-label="Main skills">
+                    {coreSkills.map(item => (
+                        <li key={item} className="reveal card flex items-center gap-3 p-3.5 text-sm font-semibold sm:gap-4 sm:p-5 sm:text-base">
+                            <SkillIcon name={item} className="h-6 w-6 sm:h-7 sm:w-7" />
+                            {item}
+                        </li>
+                    ))}
+                </ul>
+                {/* Everything else, quieter: grey icons that get their colour on hover. */}
+                <div className="reveal card mt-3 divide-y divide-slate-100 px-4 sm:mt-4 sm:px-6 dark:divide-white/5">
+                    {skills.map(group => (
+                        <div key={group.group} className="grid gap-3 py-4 sm:py-5 md:grid-cols-[210px_1fr] md:gap-6">
+                            <h3 className="text-sm font-semibold text-slate-600 dark:text-slate-400">{group.group}</h3>
+                            <ul className="flex flex-wrap gap-x-5 gap-y-2.5">
+                                {group.items.filter(item => !coreSkills.includes(item)).map(item => (
+                                    <li key={item} className="skill-quiet inline-flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
                                         <SkillIcon name={item} />
                                         {item}
                                     </li>
@@ -407,7 +423,7 @@ function FeaturedProject({ project, mediaRef, onOpen }) {
                             {project.highlights.map((h, i) => (
                                 <li key={h} className={`${i > 2 ? "hidden sm:flex" : "flex"} gap-2.5 text-sm leading-relaxed`}>
                                     <Check className="mt-0.5 h-4 w-4 flex-none text-accent-600 dark:text-accent-400" aria-hidden="true" />
-                                    <span>{h}</span>
+                                    <span className="text-pretty">{h}</span>
                                 </li>
                             ))}
                         </ul>
@@ -432,7 +448,7 @@ function ProjectCard({ project, mediaRef, onOpen }) {
                     mediaRef={mediaRef}
                     onOpen={onOpen}
                     preview={preview}
-                    sizes="(min-width: 1152px) 360px, (min-width: 1024px) 31vw, (min-width: 640px) 50vw, 100vw"
+                    sizes="(min-width: 1152px) 524px, (min-width: 640px) 50vw, 100vw"
                     className="aspect-[16/9] border-b"
                     zoom="group-hover:scale-[1.03]"
                 />
@@ -441,7 +457,7 @@ function ProjectCard({ project, mediaRef, onOpen }) {
                         <h3 className="text-lg font-bold">{project.title}</h3>
                         <span className="font-mono text-xs text-slate-600 dark:text-slate-400">{project.year}</span>
                     </div>
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{project.description}</p>
+                    <p className="mt-2 flex-1 text-pretty text-sm leading-relaxed text-slate-600 dark:text-slate-400">{project.description}</p>
                     <div className="mt-4"><Tags items={project.stack} /></div>
                     <div className="mt-5 border-t border-slate-100 pt-4 dark:border-white/5">
                         <ProjectLinks project={project} onOpen={onOpen} />
@@ -543,7 +559,10 @@ export function Credentials() {
                     const body = (
                         <>
                             <div className="flex items-start justify-between gap-3">
-                                <h3 className="text-base font-semibold">{c.title}</h3>
+                                <h3 className="text-base font-semibold">
+                                    {c.title}
+                                    {c.href && <ArrowUpRight size={16} aria-hidden="true" className="ml-1 inline align-[-2px] text-accent-600 dark:text-accent-400" />}
+                                </h3>
                                 {c.year && <span className="font-mono text-xs text-slate-600 dark:text-slate-400">{c.year}</span>}
                             </div>
                             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{c.detail}</p>

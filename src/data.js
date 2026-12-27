@@ -38,7 +38,7 @@ export const profile = {
         ]
     },
     intro:
-        "Senior Software Engineer at Virtusa with nearly 5 years of frontend experience. I build React applications ranging from large micro-frontend platforms to full-stack products of my own.",
+        "I work at Virtusa and have nearly 5 years of frontend experience. I build React applications ranging from large micro-frontend platforms to full-stack products of my own.",
     aboutTitle: "React first, with a full-stack toolkit.",
     about: [
         "I work mainly in React and TypeScript. Most of my experience is on large frontend codebases where several teams ship into the same product.",
@@ -98,6 +98,9 @@ export const experience = [
 
 // "Currently learning" line under the skills.
 export const learning = ["Next.js", "Docker", "AWS", "Generative AI"];
+
+// Shown as large tiles above the full list. Names must match items in `skills`.
+export const coreSkills = ["React", "TypeScript", "JavaScript (ES6+)", "single-spa", "Redux", "Jest", "Node.js", "MongoDB"];
 
 export const skills = [
     {
@@ -235,6 +238,7 @@ export const projects = [
             "Server-side checks: only authors can edit or delete, inputs are validated and photo URLs must be the app’s own uploads"
         ],
         video: "memories",
+        dark: true,
         gallery: [
             { src: "memories-1", caption: "Memory map: every post tagged with a place becomes a photo pin" },
             { src: "memories-2", caption: "Post page with its place on a mini map, likes and comments" }
