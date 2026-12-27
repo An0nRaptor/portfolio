@@ -49,7 +49,7 @@ export const profile = {
     // `icon` is a key of STAT_ICONS in Sections.jsx.
     stats: [
         { value: "~5", count: 5, prefix: "~", label: "Years of professional experience", icon: "experience" },
-        { value: "40%", count: 40, suffix: "%", label: "Faster page loads on a Wipro e-commerce platform", icon: "speed" },
+        { value: "40%", count: 40, suffix: "%", label: "Faster page loads at Wipro", icon: "speed" },
         { value: "5", count: 5, label: "Full-stack projects live", icon: "projects" }
     ]
 };
