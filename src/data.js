@@ -49,7 +49,7 @@ export const profile = {
     // `icon` is a key of STAT_ICONS in Sections.jsx.
     stats: [
         { value: "~5", count: 5, prefix: "~", label: "Years of professional experience", icon: "experience" },
-        { value: "40%", count: 40, suffix: "%", label: "Faster page loads delivered", icon: "speed" },
+        { value: "40%", count: 40, suffix: "%", label: "Faster page loads on a Wipro e-commerce platform", icon: "speed" },
         { value: "5", count: 5, label: "Full-stack projects live", icon: "projects" }
     ]
 };
@@ -126,6 +126,8 @@ export const skills = [
 //   gallery   extra screens from /public/img/gallery/<src>.webp, with captions
 //   dark      true when the image, clip and gallery also have dark versions
 //             (name-dark-640.webp, name-dark.webm, src-dark.webp)
+//   links.wake  optional URL pinged near the Projects section, to start a
+//             sleeping free server early (featured project only)
 //   compare   optional before/after pair (images in /public/img/gallery)
 export const projects = [
     {
@@ -152,6 +154,7 @@ export const projects = [
         image: "flowspace",
         links: {
             live: "https://flowspace-rahul.netlify.app",
+            wake: "https://flowspace-rahul.netlify.app/api/health",
             github: "https://github.com/An0nRaptor/flowspace"
         }
     },

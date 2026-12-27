@@ -7,6 +7,7 @@ import { BrushStroke, CodeCard, CountUp, CropMarks, InkText, ScrambleWords, Tilt
 import Picture from "./Picture.jsx";
 import usePreview from "../usePreview.jsx";
 import useParallax from "../useParallax.js";
+import useWakeServer from "../useWakeServer.js";
 import { canTransition, withViewTransition } from "../viewTransition.js";
 
 // Icon keys used in data.js.
@@ -467,6 +468,8 @@ function onScreen(el) {
 
 export function Projects() {
     const [featured, ...rest] = projects;
+    const section = useRef(null);
+    useWakeServer(section, featured.links.wake);
     const media = useRef([]);
     const [open, setOpen] = useState(-1);
     const [Drawer, setDrawer] = useState(null);
@@ -503,7 +506,7 @@ export function Projects() {
     const card = i => ({ mediaRef: el => (media.current[i] = el), onOpen: () => openAt(i) });
 
     return (
-        <section id="projects">
+        <section id="projects" ref={section}>
             <div className="section">
                 <SectionHeader eyebrow="Projects" title="Things I’ve built">
                     Side projects where I own everything from the data model to deployment. Open any of them for the full story.
