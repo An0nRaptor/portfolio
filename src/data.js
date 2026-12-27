@@ -264,6 +264,7 @@ export const projects = [
             "Nested comment replies and a notifications inbox for likes, comments and replies",
             "Writer-only pages and Firebase sign-in are lazy-loaded, so readers download about half the JavaScript"
         ],
+        video: "blog",
         gallery: [{ src: "blog-1", caption: "Post page: a serif reading layout with the author and read count" }],
         stack: ["React", "Tailwind", "Express", "MongoDB", "AWS S3", "Netlify Functions"],
         image: "blog",
