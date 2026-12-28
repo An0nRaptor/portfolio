@@ -225,7 +225,7 @@ export function Experience() {
     const inkRef = useRef(null);
     useTimelineInk(listRef, inkRef);
     return (
-        <section id="experience" className="border-y border-slate-200 bg-slate-50/70 dark:border-white/5 dark:bg-white/[0.015]">
+        <section id="experience">
             <div className="section">
                 <SectionHeader eyebrow="Experience" title="Where I’ve worked" />
                 {/* Timeline: a faint rail, an ink brush line drawn over it on
@@ -347,15 +347,16 @@ export function Skills() {
 function ProjectLinks({ project, onOpen }) {
     const { live, github, caseStudy } = project.links;
     return (
-        <div className="-my-1 flex flex-wrap items-center gap-x-5 text-sm font-semibold">
-            <button type="button" onClick={onOpen} className="inline-flex items-center gap-1.5 py-1 text-accent-700 hover:text-accent-900 dark:text-accent-300 dark:hover:text-accent-200">
-                <PanelRightOpen size={15} aria-hidden="true" /> Details<span className="sr-only">: {project.title}</span>
-            </button>
+        <div className="-my-1 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold">
+            {/* Full width on phones, so the other links stay on one line. */}
             {caseStudy && (
-                <a href={caseStudy} className="inline-flex items-center gap-1 py-1 text-accent-700 hover:text-accent-900 dark:text-accent-300 dark:hover:text-accent-200">
+                <a href={caseStudy} className="btn-primary w-full !px-4 !py-2 sm:w-auto">
                     <BookOpen size={15} aria-hidden="true" /> Case study<span className="sr-only">: {project.title}</span>
                 </a>
             )}
+            <button type="button" onClick={onOpen} className="inline-flex items-center gap-1.5 py-1 text-accent-700 hover:text-accent-900 dark:text-accent-300 dark:hover:text-accent-200">
+                <PanelRightOpen size={15} aria-hidden="true" /> Details<span className="sr-only">: {project.title}</span>
+            </button>
             {live && (
                 <a href={live} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 py-1 text-slate-900 hover:text-accent-700 dark:text-white dark:hover:text-accent-400">
                     Live demo <ArrowUpRight size={15} /><span className="sr-only">: {project.title}</span>
@@ -527,7 +528,7 @@ export function Projects() {
     const card = i => ({ mediaRef: el => (media.current[i] = el), onOpen: () => openAt(i) });
 
     return (
-        <section id="projects" ref={section}>
+        <section id="projects" ref={section} className="border-y border-slate-200 bg-slate-50/70 dark:border-white/5 dark:bg-white/[0.015]">
             <div className="section">
                 <SectionHeader eyebrow="Projects" title="Things I’ve built">
                     Side projects where I own everything from the data model to deployment. Open any of them for the full story.
@@ -594,7 +595,7 @@ export function Footer() {
     return (
         <footer className="border-t border-slate-200 dark:border-white/5">
             <div className="mx-auto flex max-w-content flex-col items-center justify-between gap-5 px-5 py-8 text-sm text-slate-600 sm:flex-row sm:px-8 dark:text-slate-400">
-                <p className="text-center sm:text-left">© {new Date().getFullYear()} {profile.name}. Built with React &amp; Tailwind CSS.</p>
+                <p className="text-balance text-center sm:text-left">© {new Date().getFullYear()} {profile.name}. Built with React &amp; Tailwind CSS.</p>
                 <div className="flex items-center gap-1">
                     <a href={`mailto:${profile.email}`} aria-label="Email" data-magnetic className="rounded-full p-2.5 hover:bg-slate-100 hover:text-slate-900 dark:hover:bg-white/10 dark:hover:text-white"><Mail size={18} /></a>
                     <a href={profile.links.github} target="_blank" rel="noreferrer" aria-label="GitHub" data-magnetic className="rounded-full p-2.5 hover:bg-slate-100 hover:text-slate-900 dark:hover:bg-white/10 dark:hover:text-white"><GitHubIcon className="h-[18px] w-[18px]" /></a>

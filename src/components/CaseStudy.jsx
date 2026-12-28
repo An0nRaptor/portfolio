@@ -204,9 +204,15 @@ export default function CaseStudy() {
                     </ul>
                 </Block>
 
-                <a href="/#projects" className="btn-ghost mt-14">
-                    <ArrowLeft size={16} /> All projects
-                </a>
+                <div className="mt-14 flex flex-wrap items-center gap-3 border-t border-slate-200 pt-8 dark:border-white/10">
+                    <a href={demo} target="_blank" rel="noreferrer" className="btn-primary">
+                        Live demo <ArrowUpRight size={16} />
+                    </a>
+                    <a href="/#contact" className="btn-ghost">Get in touch</a>
+                    <a href="/#projects" className={`sm:ml-2 ${LINK}`}>
+                        <ArrowLeft size={15} aria-hidden="true" /> All projects
+                    </a>
+                </div>
             </main>
             <Footer />
         </>

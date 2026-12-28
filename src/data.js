@@ -100,12 +100,12 @@ export const experience = [
 export const learning = ["Next.js", "Docker", "AWS", "Generative AI"];
 
 // Shown as large tiles above the full list. Names must match items in `skills`.
-export const coreSkills = ["React", "TypeScript", "JavaScript (ES6+)", "single-spa", "Redux", "Jest", "Node.js", "MongoDB"];
+export const coreSkills = ["React", "TypeScript", "JavaScript", "single-spa", "Redux", "Jest", "Node.js", "MongoDB"];
 
 export const skills = [
     {
         group: "Frontend",
-        items: ["React", "TypeScript", "JavaScript (ES6+)", "Redux", "TanStack Query", "React Router", "single-spa", "HTML5", "CSS3", "Tailwind CSS", "Material-UI", "Styled Components", "shadcn/ui"]
+        items: ["React", "TypeScript", "JavaScript", "Redux", "TanStack Query", "React Router", "single-spa", "HTML5", "CSS3", "Tailwind CSS", "Material-UI", "Styled Components", "shadcn/ui"]
     },
     {
         group: "Testing, Quality & Analytics",
@@ -149,7 +149,7 @@ export const projects = [
         ],
         highlights: [
             "Real-time updates over Socket.io, authenticated with the same session cookie as the REST API",
-            "Role-based permissions (owner, admin, member) enforced on every API route",
+            "Role-based permissions (owner, admin, member) checked on the server",
             "Board, table and calendar views; drag cards between columns or days",
             "One-click demo: every visitor gets a private sample team workspace",
             "AI task generator: paste meeting notes and Claude turns them into reviewable tasks (schema-validated output, per-IP rate limit)"

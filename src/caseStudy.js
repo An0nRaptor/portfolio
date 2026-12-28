@@ -50,18 +50,18 @@ export const caseStudy = {
             { action: "Rename or delete the workspace", allowed: [false, false, true] }
         ],
         testIntro: "Seventeen tests cover rules like these. Most of them run the real API against a temporary database. The case I wanted to be sure about is someone using their own workspace to reach another team’s project:",
-        code: `it("can't reach its project through a workspace of their own", async () => {
-  const own = await clients.outsider
-    .post("/workspace/create/new")
-    .send({ name: "Mine" })
-    .expect(201);
-  const ownId = own.body.workspace._id;
+        // Lines stay under 40 characters so phones don't have to scroll.
+        code: `const own = await outsider
+  .post("/workspace/create/new")
+  .send({ name: "Mine" });
+const ownId = own.body.workspace._id;
 
-  await clients.outsider
-    .get(\`/project/\${projectId}/workspace/\${ownId}\`)
-    .expect(404);
-  // ...the same for creating a task and deleting a task or project
-});`,
+await outsider
+  .get(
+    \`/project/\${projectId}\` +
+    \`/workspace/\${ownId}\`
+  )
+  .expect(404);`,
         codeFile: "backend/tests/permissions.test.ts (shortened)",
         codeHref: "https://github.com/An0nRaptor/flowspace/blob/master/backend/tests/permissions.test.ts"
     },
@@ -73,7 +73,7 @@ export const caseStudy = {
             { label: "The fix", text: "The dashboard now uses the same rule as the reminders. A task is overdue once 24 hours have passed since the start of its due day." }
         ],
         before: "dueDate: { $lt: new Date() }",
-        after: "dueDate: { $lte: dayAgo } // 24 hours ago",
+        after: "dueDate: { $lte: dayAgo }",
         href: "https://github.com/An0nRaptor/flowspace/commit/9bcccd7"
     },
     next: [

@@ -3,7 +3,7 @@
 export const SKILL_LOGOS = {
     React: "react",
     TypeScript: "typescript",
-    "JavaScript (ES6+)": "javascript-es6",
+    JavaScript: "javascript-es6",
     Redux: "redux",
     "TanStack Query": "react-query",
     "React Router": "react-router",
