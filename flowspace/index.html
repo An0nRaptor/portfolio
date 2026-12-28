@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>FlowSpace case study · Rahul Yadav</title>
+        <meta
+            name="description"
+            content="How FlowSpace keeps a team task board in sync: live updates, permissions, a bug and what I would change."
+        />
+        <meta name="author" content="Rahul Yadav" />
+        <link rel="canonical" href="https://my-portfoliosite07.netlify.app/flowspace/" />
+
+        <!-- Link previews (LinkedIn, WhatsApp, X, Slack) -->
+        <meta property="og:type" content="article" />
+        <meta property="og:url" content="https://my-portfoliosite07.netlify.app/flowspace/" />
+        <meta property="og:title" content="FlowSpace case study · Rahul Yadav" />
+        <meta property="og:description" content="How FlowSpace keeps a team task board in sync: live updates, permissions, a bug and what I would change." />
+        <meta property="og:image" content="https://my-portfoliosite07.netlify.app/img/og.jpg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Rahul Yadav, Senior Frontend Engineer" />
+        <meta name="twitter:card" content="summary_large_image" />
+
+        <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#0b1416" media="(prefers-color-scheme: dark)" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+        <!-- Apply the saved/system theme before first paint (no flash). -->
+        <script>
+            (function () {
+                try {
+                    var saved = localStorage.getItem("theme");
+                    var dark = saved
+                        ? saved === "dark"
+                        : window.matchMedia("(prefers-color-scheme: dark)").matches;
+                    if (dark) document.documentElement.classList.add("dark");
+                    // A saved choice overrides the OS-based browser bar colour.
+                    if (saved) {
+                        var bar = dark ? "#0b1416" : "#ffffff";
+                        document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+                            m.content = bar;
+                        });
+                    }
+                } catch (e) {}
+            })();
+        </script>
+        <!-- Real-user speed and error monitoring: https://pulse-rum-monitor.netlify.app -->
+        <script defer src="https://pulse-rum-monitor.netlify.app/pulse.js" data-key="pk_BWofuEEYHQdh9gdK" data-release="%VITE_RELEASE%"></script>
+    </head>
+    <body>
+        <div id="root"></div>
+
+        <script type="module" src="/src/caseStudyMain.jsx"></script>
+    </body>
+</html>

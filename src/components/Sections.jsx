@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { ArrowRight, ArrowUpRight, ArrowUp, BriefcaseBusiness, Check, Download, Gauge, MapPin, Mail, PanelRightOpen, Rocket } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ArrowUp, BookOpen, BriefcaseBusiness, Check, Download, Gauge, MapPin, Mail, PanelRightOpen, Rocket } from "lucide-react";
 import { profile, experience, coreSkills, skills, projects, credentials, learning } from "../data.js";
 import { GitHubIcon, LinkedInIcon, SkillIcon } from "./Icons.jsx";
 import { BrushStroke, CodeCard, CountUp, CropMarks, InkText, ScrambleWords, TiltCard } from "./Motion.jsx";
@@ -345,12 +345,17 @@ export function Skills() {
 }
 
 function ProjectLinks({ project, onOpen }) {
-    const { live, github } = project.links;
+    const { live, github, caseStudy } = project.links;
     return (
         <div className="-my-1 flex flex-wrap items-center gap-x-5 text-sm font-semibold">
             <button type="button" onClick={onOpen} className="inline-flex items-center gap-1.5 py-1 text-accent-700 hover:text-accent-900 dark:text-accent-300 dark:hover:text-accent-200">
                 <PanelRightOpen size={15} aria-hidden="true" /> Details<span className="sr-only">: {project.title}</span>
             </button>
+            {caseStudy && (
+                <a href={caseStudy} className="inline-flex items-center gap-1 py-1 text-accent-700 hover:text-accent-900 dark:text-accent-300 dark:hover:text-accent-200">
+                    <BookOpen size={15} aria-hidden="true" /> Case study<span className="sr-only">: {project.title}</span>
+                </a>
+            )}
             {live && (
                 <a href={live} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 py-1 text-slate-900 hover:text-accent-700 dark:text-white dark:hover:text-accent-400">
                     Live demo <ArrowUpRight size={15} /><span className="sr-only">: {project.title}</span>

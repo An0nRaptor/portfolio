@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight, Check, ChevronsLeftRight, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, Check, ChevronsLeftRight, X } from "lucide-react";
 import { GitHubIcon } from "./Icons.jsx";
 import Picture from "./Picture.jsx";
 import useDark from "../useDark.js";
@@ -145,7 +145,7 @@ export default function ProjectDrawer({ project, index, total, nextTitle, onClos
         }
     };
 
-    const { live, github } = project.links;
+    const { live, github, caseStudy } = project.links;
     return (
         <div className="fixed inset-0 z-[70]" onKeyDown={onKeyDown}>
             <div aria-hidden="true" className={`absolute inset-0 bg-slate-900/40 backdrop-blur-sm dark:bg-black/60 ${cssMotion ? "cmdk-backdrop" : ""}`} onClick={onClose} />
@@ -189,6 +189,11 @@ export default function ProjectDrawer({ project, index, total, nextTitle, onClos
                             {github && (
                                 <a href={github} target="_blank" rel="noreferrer" className="btn-ghost">
                                     <GitHubIcon className="h-4 w-4" /> Source code
+                                </a>
+                            )}
+                            {caseStudy && (
+                                <a href={caseStudy} className="btn-ghost">
+                                    <BookOpen size={16} /> Case study
                                 </a>
                             )}
                         </div>

@@ -131,6 +131,7 @@ export const skills = [
 //             (name-dark-640.webp, name-dark.webm, src-dark.webp)
 //   links.wake  optional URL pinged near the Projects section, to start a
 //             sleeping free server early (featured project only)
+//   links.caseStudy  optional page about how it was built (src/caseStudy.js)
 //   compare   optional before/after pair (images in /public/img/gallery)
 export const projects = [
     {
@@ -158,6 +159,7 @@ export const projects = [
         links: {
             live: "https://flowspace-rahul.netlify.app",
             wake: "https://flowspace-rahul.netlify.app/api/health",
+            caseStudy: "/flowspace/",
             github: "https://github.com/An0nRaptor/flowspace"
         }
     },

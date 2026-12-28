@@ -95,3 +95,18 @@ test("résumé downloads as a PDF", async ({ request }) => {
     expect(res.status()).toBe(200);
     expect((await res.body()).subarray(0, 4).toString()).toBe("%PDF");
 });
+
+test("the FlowSpace case study opens from its card and leads back", async ({ page }) => {
+    const errors = [];
+    page.on("pageerror", e => errors.push(e.message));
+    await page.goto("/");
+    await page.locator("#projects").getByRole("link", { name: /Case study.*FlowSpace/ }).click();
+    await expect(page).toHaveURL(/\/flowspace\/$/);
+    await expect(page.getByRole("heading", { level: 1, name: "FlowSpace" })).toBeVisible();
+    await expect(page.getByRole("table", { name: "What each role can do" })).toBeVisible();
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+    await page.getByRole("link", { name: "All projects" }).first().click();
+    await expect(page).toHaveURL(/\/#projects$/);
+    expect(errors).toEqual([]);
+});

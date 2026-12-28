@@ -14,4 +14,6 @@ process.env.VITE_RELEASE ||= (() => {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  // Two pages: the site itself and the FlowSpace case study.
+  build: { rollupOptions: { input: ['index.html', 'flowspace/index.html'] } },
 })

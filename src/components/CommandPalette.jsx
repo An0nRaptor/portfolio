@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowUpRight, Check, Compass, Copy, CornerDownLeft, FileDown, Mail, Moon, Rocket, Search, Sun } from "lucide-react";
+import { ArrowUpRight, BookOpen, Check, Compass, Copy, CornerDownLeft, FileDown, Mail, Moon, Rocket, Search, Sun } from "lucide-react";
 import { profile, projects } from "../data.js";
 import { GitHubIcon, LinkedInIcon } from "./Icons.jsx";
 
@@ -25,6 +25,7 @@ function buildCommands({ links, dark, toggleTheme }) {
         { id: "resume", group: "Actions", label: "Download résumé", hint: "PDF", icon: FileDown, run: () => document.getElementById("cmdk-resume")?.click() },
         { id: "theme", group: "Actions", label: dark ? "Switch to light theme" : "Switch to dark theme", icon: dark ? Sun : Moon, run: toggleTheme },
         featured && { id: "demo", group: "Links", label: `Open ${featured.title} live demo`, icon: Rocket, external: true, run: open(featured.links.live) },
+        featured?.links.caseStudy && { id: "case-study", group: "Links", label: `Read the ${featured.title} case study`, icon: BookOpen, run: () => (window.location.href = featured.links.caseStudy) },
         { id: "github", group: "Links", label: "GitHub", hint: "An0nRaptor", icon: GitHubIcon, external: true, run: open(profile.links.github) },
         { id: "linkedin", group: "Links", label: "LinkedIn", icon: LinkedInIcon, external: true, run: open(profile.links.linkedin) }
     ].filter(Boolean);
